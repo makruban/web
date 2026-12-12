@@ -7,6 +7,7 @@ const stylesheets = [
   'styles/tokens.css',
   'styles/bundle.css',
   'styles/site.css',
+  'styles/page.css',
 ];
 
 /// Тема за замовчуванням — темна. Вибір відвідувача зберігається в браузері.
@@ -15,7 +16,8 @@ const themeStorageKey = 'byruban-theme';
 
 /// Скрипт у `<head>`: застосовує збережену тему ще до показу сторінки,
 /// щоб світла тема не блимала темною при завантаженні.
-const themeBootScript = '''
+const themeBootScript =
+    '''
 try {
   var t = localStorage.getItem('$themeStorageKey');
   if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);

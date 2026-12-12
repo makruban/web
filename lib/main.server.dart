@@ -11,18 +11,20 @@ import 'main.server.options.dart';
 void main() {
   Jaspr.initializeApp(options: defaultServerOptions);
 
-  runApp(Document(
-    lang: 'uk',
-    title: 'byruban.com',
-    meta: {
-      'description': '[Опис сторінки для пошуку й соцмереж]',
-      'color-scheme': 'dark light',
-    },
-    head: [
-      script(content: themeBootScript),
-      for (final href in stylesheets) link(rel: 'stylesheet', href: href),
-    ],
-    styles: globalStyles,
-    body: const App(),
-  ));
+  runApp(
+    Document(
+      lang: 'uk',
+      title: '[Ім\'я Прізвище] — AI для вашого бізнесу',
+      meta: {
+        'description': '[Опис сторінки для пошуку й соцмереж]',
+        'color-scheme': 'dark light',
+      },
+      head: [
+        script(content: themeBootScript),
+        for (final href in stylesheets) link(rel: 'stylesheet', href: href),
+      ],
+      styles: globalStyles,
+      body: const App(),
+    ),
+  );
 }

@@ -5,8 +5,12 @@
 // Generated with jaspr_builder
 
 import 'package:jaspr/server.dart';
+import 'package:byruban/components/calculator.dart' as _calculator;
+import 'package:byruban/components/chat_demo.dart' as _chat_demo;
+import 'package:byruban/components/contact_form.dart' as _contact_form;
+import 'package:byruban/components/day_demo.dart' as _day_demo;
+import 'package:byruban/components/examples_tabs.dart' as _examples_tabs;
 import 'package:byruban/components/theme_toggle.dart' as _theme_toggle;
-import 'package:byruban/pages/home.dart' as _home;
 
 /// Default [ServerOptions] for use with your Jaspr project.
 ///
@@ -27,9 +31,17 @@ import 'package:byruban/pages/home.dart' as _home;
 ServerOptions get defaultServerOptions => ServerOptions(
   clientId: 'main.client.dart.js',
   clients: {
+    _calculator.Calculator: ClientTarget<_calculator.Calculator>('calculator'),
+    _chat_demo.ChatDemo: ClientTarget<_chat_demo.ChatDemo>('chat_demo'),
+    _contact_form.ContactForm: ClientTarget<_contact_form.ContactForm>(
+      'contact_form',
+    ),
+    _day_demo.DayDemo: ClientTarget<_day_demo.DayDemo>('day_demo'),
+    _examples_tabs.ExamplesTabs: ClientTarget<_examples_tabs.ExamplesTabs>(
+      'examples_tabs',
+    ),
     _theme_toggle.ThemeToggle: ClientTarget<_theme_toggle.ThemeToggle>(
       'theme_toggle',
     ),
   },
-  styles: () => [..._home.Home.styles],
 );

@@ -15,9 +15,15 @@ class App extends StatelessComponent {
     return .fragment([
       // Атрибути на <html>: тема за замовчуванням і вибрана шрифтова пара.
       Document.html(attributes: {'data-theme': defaultTheme, 'data-fonts': fontPair.id}),
-      Router(routes: [
-        Route(path: '/', title: 'byruban.com', builder: (context, state) => const Home()),
-      ]),
+      Router(
+        routes: [
+          Route(
+            path: '/',
+            title: '[Ім\'я Прізвище] — AI для вашого бізнесу',
+            builder: (context, state) => const Home(),
+          ),
+        ],
+      ),
     ]);
   }
 }
