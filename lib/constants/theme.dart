@@ -8,6 +8,7 @@ const stylesheets = [
   'styles/bundle.css',
   'styles/site.css',
   'styles/page.css',
+  'styles/day.css',
 ];
 
 /// Шрифти, які браузер завантажує заздалегідь (див. web/styles/fonts.css).

@@ -1,0 +1,96 @@
+/* 02 · День власника: до і після (телефон спершу).
+   Стани кореня: data-state="before" → "run" → "done". Рухаються лише transform і opacity,
+   кольори змінюються плавно через зміну стану. Черговість карток — через --i. */
+.br-day { --day-step: .35s; --day-lead: .4s; display: flex; flex-direction: column; gap: var(--space-4); }
+.br-day__tag { align-self: flex-start; max-width: 100%; white-space: normal; height: auto; min-height: 28px; padding-block: var(--space-1); line-height: 1.3; }
+.br-day__sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Шапка: позначка й лічильник */
+.br-day__head { display: flex; flex-direction: column; gap: var(--space-3); }
+
+/* Лічильник */
+.br-day__meter { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-4); border: var(--stroke-hairline) solid var(--line); border-radius: var(--radius-md); background: var(--surface); }
+.br-day__mlabel, .br-day__msub { position: relative; display: grid; margin: 0; }
+.br-day__mlabel > span, .br-day__msub > span { grid-area: 1 / 1; transition: opacity .3s ease; }
+.br-day__mlabel { font-family: var(--font-mono); font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
+.br-day__num { margin: 0; font-family: var(--font-mono); font-size: 36px; line-height: 1.15; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.02em; color: var(--ink); white-space: nowrap; }
+.br-day__msub { font-family: var(--font-mono); font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; color: var(--accent-ink); }
+.br-day__msub .br-day__was { color: var(--ink-muted); }
+.br-day__after { opacity: 0; }
+.br-day[data-state="done"] .br-day__before { opacity: 0; }
+.br-day[data-state="done"] .br-day__after { opacity: 1; }
+.br-day[data-state="done"] .br-day__num { color: var(--accent-ink); }
+
+/* Шкала дня */
+.br-day__lanes { display: none; }
+.br-day__list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--space-2); }
+.br-day__row { --d: calc(var(--day-lead) + var(--i, 0) * var(--day-step)); display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: var(--space-3); }
+.br-day__time { position: relative; padding-top: 22px; font-family: var(--font-mono); font-size: 13px; line-height: 16px; font-variant-numeric: tabular-nums; color: var(--ink-muted); }
+.br-day__time::before, .br-day__fill { content: ""; position: absolute; top: 0; bottom: calc(-1 * var(--space-2)); right: -7px; width: 2px; border-radius: 1px; }
+.br-day__time::before { background: var(--line); }
+.br-day__row:last-child .br-day__time::before, .br-day__row:last-child .br-day__fill { bottom: 0; }
+.br-day__fill { background: var(--accent); transform: scaleY(0); transform-origin: top; transition: transform var(--day-step) linear; }
+.br-day__track { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
+.br-day__ghost { display: none; }
+.br-day__task { grid-area: 1 / 1; position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-1) var(--space-2); min-height: 56px; padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3); border: var(--stroke-hairline) solid var(--line-strong); border-radius: var(--radius-md); background: var(--surface-2); color: var(--ink); transition: background-color .3s ease, border-color .3s ease, transform .5s cubic-bezier(.2, .7, .2, 1); }
+.br-day__name { grid-row: 1 / 3; min-width: 0; font-size: 15px; line-height: 1.3; font-weight: 600; }
+.br-day__dur { position: relative; justify-self: end; padding: 1px var(--space-2); border: var(--stroke-hairline) solid var(--line-strong); border-radius: var(--radius-full); font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-variant-numeric: tabular-nums; color: var(--ink-muted); white-space: nowrap; }
+.br-day__dur::after { content: ""; position: absolute; left: 6px; right: 6px; top: 50%; height: 1.5px; margin-top: -.75px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
+.br-day__who { position: relative; justify-self: end; display: grid; width: 36px; height: 24px; overflow: hidden; border-radius: var(--radius-full); font-family: var(--font-mono); font-size: 12px; line-height: 1; font-weight: 600; }
+.br-day__you, .br-day__ai { grid-area: 1 / 1; display: grid; place-items: center; border-radius: var(--radius-full); transition: opacity .3s ease, transform .35s cubic-bezier(.2, .7, .2, 1); }
+.br-day__you { border: var(--stroke-hairline) solid var(--line-strong); color: var(--ink-muted); }
+.br-day__ai { background: var(--accent); color: var(--on-accent); opacity: 0; transform: translateX(100%); }
+
+/* Стан «з AI»: кожна картка по черзі (затримка --d лише під час показу) */
+.br-day[data-state="run"] .br-day__row * { transition-delay: var(--d); }
+.br-day[data-state="run"] .br-day__dur::after { transition-delay: calc(var(--d) + .1s); }
+.br-day:is([data-state="run"], [data-state="done"]) .br-day__fill { transform: scaleY(1); }
+.br-day:is([data-state="run"], [data-state="done"]) .br-day__task { background: var(--accent-soft); border-color: var(--accent); }
+.br-day:is([data-state="run"], [data-state="done"]) .br-day__dur::after { transform: scaleX(1); }
+.br-day:is([data-state="run"], [data-state="done"]) .br-day__you { opacity: 0; }
+.br-day:is([data-state="run"], [data-state="done"]) .br-day__ai { opacity: 1; transform: none; }
+
+/* Підсумок: дві фрази в одній клітинці, щоб блок не стрибав по висоті */
+.br-day__sum { display: grid; padding: var(--space-4); background: var(--surface); border: var(--stroke-hairline) dashed var(--line-strong); border-radius: var(--radius-md); transition: border-color .3s ease, background-color .3s ease; }
+.br-day__sum > p { grid-area: 1 / 1; margin: 0; font-size: 17px; line-height: 1.45; transition: opacity .4s ease, transform .4s cubic-bezier(.2, .7, .2, 1); }
+.br-day__sum .br-day__after { transform: translateY(8px); }
+.br-day[data-state="done"] .br-day__sum { border-style: solid; border-color: var(--accent); background: var(--accent-soft); }
+.br-day[data-state="done"] .br-day__sum .br-day__after { transform: none; }
+.br-day__big { font-family: var(--font-mono); font-weight: 600; font-variant-numeric: tabular-nums; color: var(--accent-ink); white-space: nowrap; }
+.br-day__sum .br-day__after .br-day__big { display: block; font-size: 24px; line-height: 1.3; }
+
+/* Кнопки */
+.br-day__ctrl { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.br-day__ctrl .br-seg { flex: 1 1 auto; }
+.br-day__ctrl .br-seg button { flex: 1 1 0; min-width: 44px; }
+.br-day__replay { flex: none; gap: var(--space-2); padding: 0 var(--space-4); min-width: 44px; }
+.br-day__replay svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Планшет і десктоп: дві колонки «Ви» → «AI-помічник» */
+@media (min-width: 768px) {
+  .br-day { gap: var(--space-6); padding: var(--space-6); background: var(--surface); border: var(--stroke-hairline) solid var(--line); border-radius: var(--radius-lg); }
+  .br-day__head { flex-direction: row-reverse; flex-wrap: wrap; align-items: flex-start; gap: var(--space-4); }
+  .br-day__meter { flex: 1 1 320px; background: var(--bg-alt); }
+  .br-day__num { font-size: 40px; }
+  .br-day__lanes { display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-4); margin-bottom: calc(-1 * var(--space-3)); font-family: var(--font-mono); font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
+  .br-day__lanes span:last-child { color: var(--accent-ink); }
+  .br-day__row { grid-template-columns: 64px minmax(0, 1fr); gap: var(--space-4); }
+  .br-day__time::before, .br-day__fill { right: -9px; }
+  .br-day__track { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-4); }
+  .br-day__track::after { content: ""; grid-area: 1 / 2; border: var(--stroke-hairline) dashed var(--line); border-radius: var(--radius-md); }
+  .br-day__ghost { grid-area: 1 / 1; display: flex; align-items: center; padding: 0 var(--space-3); border: var(--stroke-hairline) dashed var(--live); border-radius: var(--radius-md); font-family: var(--font-mono); font-size: 13px; color: var(--ink-muted); opacity: 0; transition: opacity .4s ease; }
+  .br-day[data-state="run"] .br-day__ghost { transition-delay: calc(var(--d) + .3s); }
+  .br-day:is([data-state="run"], [data-state="done"]) .br-day__ghost { opacity: 1; }
+  .br-day:is([data-state="run"], [data-state="done"]) .br-day__task { transform: translateX(calc(100% + var(--space-4))); }
+  .br-day__task { display: flex; gap: var(--space-2); }
+  .br-day__name { flex: 1 1 auto; }
+  .br-day__dur, .br-day__who { flex: none; }
+  .br-day__who { height: 28px; }
+  .br-day__ctrl .br-seg { flex: 0 1 auto; }
+  .br-day__ctrl .br-seg button { flex: none; }
+}
+
+/* Зменшення руху: одразу кінцевий кадр, без затримок */
+@media (prefers-reduced-motion: reduce) {
+  .br-day *, .br-day *::before, .br-day *::after { transition: none !important; }
+}
