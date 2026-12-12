@@ -12,6 +12,8 @@ import 'package:byruban/components/contact_form.dart' deferred as _contact_form;
 import 'package:byruban/components/day_demo.dart' deferred as _day_demo;
 import 'package:byruban/components/examples_tabs.dart'
     deferred as _examples_tabs;
+import 'package:byruban/components/mobile_menu.dart' deferred as _mobile_menu;
+import 'package:byruban/components/nav_watcher.dart' deferred as _nav_watcher;
 import 'package:byruban/components/theme_toggle.dart' deferred as _theme_toggle;
 
 /// Default [ClientOptions] for use with your Jaspr project.
@@ -51,6 +53,14 @@ ClientOptions get defaultClientOptions => ClientOptions(
     'examples_tabs': ClientLoader(
       (p) => _examples_tabs.ExamplesTabs(),
       loader: _examples_tabs.loadLibrary,
+    ),
+    'mobile_menu': ClientLoader(
+      (p) => _mobile_menu.MobileMenu(),
+      loader: _mobile_menu.loadLibrary,
+    ),
+    'nav_watcher': ClientLoader(
+      (p) => _nav_watcher.NavWatcher(),
+      loader: _nav_watcher.loadLibrary,
     ),
     'theme_toggle': ClientLoader(
       (p) => _theme_toggle.ThemeToggle(),

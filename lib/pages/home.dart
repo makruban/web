@@ -1,6 +1,9 @@
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 
+import '../components/nav_icons.dart';
+import '../constants/contacts.dart';
+import '../constants/nav.dart';
 import '../sections/hero.dart';
 import '../sections/day.dart';
 import '../sections/why.dart';
@@ -41,9 +44,19 @@ class Home extends StatelessComponent {
         const ContactSection(),
       ]),
       const SiteFooter(),
-      a(href: '#contact', classes: 'br-btn br-btn--primary br-mobilecta', [
-        .text('Записатися на розмову '),
-        span(classes: 'br-btn__arrow', attributes: {'aria-hidden': 'true'}, [.text('→')]),
+      // Плаваюча панель на телефоні: запис і швидкий Telegram.
+      // Ховається на першому екрані й у блоці «Розмова» (див. NavWatcher).
+      div(classes: 'br-mobilecta', [
+        a(href: contactHref, classes: 'br-btn br-btn--primary br-mobilecta__main', [
+          .text('Записатися на розмову '),
+          span(classes: 'br-btn__arrow', attributes: {'aria-hidden': 'true'}, [.text('→')]),
+        ]),
+        a(
+          href: telegramHref,
+          classes: 'br-btn br-mobilecta__tg',
+          attributes: {'aria-label': 'Написати в Telegram'},
+          [navIcon('send')],
+        ),
       ]),
     ]);
   }

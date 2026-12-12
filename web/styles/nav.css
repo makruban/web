@@ -1,0 +1,93 @@
+/* Навігація: шапка, мобільне меню, смужка прогресу, плаваюча панель запису, підвал.
+   Кольори й відступи — токени дизайн-системи. Анімації вимикає site.css при зменшенні руху. */
+
+/* Шапка */
+.br-nav__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 72px; }
+.br-brand { display: flex; flex-direction: column; gap: 2px; min-width: 0; text-decoration: none; color: var(--ink); }
+.br-page a.br-brand, .br-page a.br-brand:hover { color: var(--ink); }
+.br-brand:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--radius-sm); }
+.br-brand__name { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
+.br-brand__sub, .br-brand__where { font-size: 11px; line-height: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.br-brand__where { display: none; color: var(--accent-ink); }
+.br-brand__name { white-space: nowrap; }
+.br-navlinks .br-nav__link { white-space: nowrap; }
+.br-nav__tools { display: flex; align-items: center; gap: var(--space-3); flex: none; }
+.br-nav { position: sticky; }
+/* Розмиття тла — на псевдоелементі: backdrop-filter на самій шапці зробив би її
+   контейнером для position: fixed, і меню не змогло б зайняти весь екран. */
+.br-page .br-nav { -webkit-backdrop-filter: none; backdrop-filter: none; background: transparent; }
+.br-page .br-nav::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--glass); -webkit-backdrop-filter: blur(var(--blur-glass)); backdrop-filter: blur(var(--blur-glass)); }
+
+/* Поточний розділ у шапці */
+.br-page a.br-nav__link[aria-current] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); }
+
+/* Смужка прогресу прокрутки під шапкою */
+.br-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; overflow: hidden; pointer-events: none; }
+.br-progress__bar { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; }
+
+/* Кнопка «Меню» — лише там, де ховаються розділи */
+.br-menubtn { display: none; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-3) 0 var(--space-2); border-radius: var(--radius-md); border: var(--stroke-hairline) solid var(--line-strong); background: transparent; color: var(--ink); font: 600 15px/1 var(--font-sans); cursor: pointer; }
+.br-menubtn:hover { border-color: var(--ink); }
+.br-menubtn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+/* Мобільне меню на весь екран */
+.br-menu { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; gap: var(--space-6); padding: var(--space-4) var(--space-4) calc(var(--space-6) + env(safe-area-inset-bottom)); background: var(--bg); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; animation: br-menu-in .22s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes br-menu-in { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+.br-menu__top { display: flex; align-items: center; justify-content: space-between; min-height: 56px; border-bottom: var(--stroke-hairline) solid var(--line); }
+.br-menu__list { margin: 0; padding: 0; list-style: none; }
+.br-menu__list li + li { border-top: var(--stroke-hairline) solid var(--line); }
+.br-page a.br-menu__link { display: flex; align-items: baseline; gap: var(--space-4); padding: var(--space-4) var(--space-2); min-height: 64px; color: var(--ink); text-decoration: none; border-radius: var(--radius-md); }
+.br-page a.br-menu__link:hover { background: var(--surface); color: var(--ink); }
+.br-menu__link:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.br-menu__n { flex: none; width: 2ch; font-family: var(--font-mono); font-size: 13px; color: var(--ink-muted); }
+.br-menu__text { display: flex; flex-direction: column; gap: 2px; }
+.br-menu__label { font-size: 24px; line-height: 1.2; font-weight: 650; letter-spacing: -0.015em; }
+.br-menu__hint { font-size: 15px; line-height: 1.4; color: var(--ink-muted); }
+.br-page a.br-menu__link[aria-current] .br-menu__label { color: var(--accent-ink); }
+.br-page a.br-menu__link[aria-current] .br-menu__n { color: var(--accent-ink); }
+.br-menu__bottom { display: flex; flex-direction: column; gap: var(--space-3); margin-top: auto; }
+.br-menu__cta { width: 100%; }
+.br-menu__row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.br-menu__row .br-btn { flex: 1 1 0; padding: 0 var(--space-3); }
+.br-menu__row--theme { align-items: center; justify-content: space-between; padding-top: var(--space-2); }
+html[data-menu="open"], html[data-menu="open"] body { overflow: hidden; }
+
+/* Плаваюча панель запису (телефон). Показується лише після першого екрана і до блоку «Розмова». */
+.br-page .br-mobilecta { gap: var(--space-2); box-shadow: none; transition: transform .25s ease, opacity .25s ease, visibility .25s; transform: translateY(140%); opacity: 0; visibility: hidden; }
+html[data-cta="show"] .br-page .br-mobilecta { transform: none; opacity: 1; visibility: visible; }
+html[data-menu="open"] .br-page .br-mobilecta { visibility: hidden; }
+.br-mobilecta__main { flex: 1 1 auto; box-shadow: var(--shadow-float); }
+.br-page a.br-mobilecta__tg { flex: none; width: var(--size-touch); padding: 0; background: var(--surface); box-shadow: var(--shadow-float); }
+
+/* Підвал */
+.br-foot { border-top: var(--stroke-hairline) solid var(--line); background: var(--bg-alt); }
+.br-foot__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: var(--space-12); padding: var(--space-16) 0 var(--space-12); }
+.br-foot__name { margin: 0 0 var(--space-2); font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+.br-foot__cta { margin-top: var(--space-6); }
+.br-foot__col .br-label { margin-bottom: var(--space-3); }
+.br-foot__list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+.br-foot__list .br-nav__link { display: inline-flex; align-items: center; min-height: 40px; padding: 0; }
+.br-foot__plain { display: inline-flex; align-items: center; min-height: 40px; font-size: 15px; color: var(--ink-muted); }
+.br-foot__bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-6) 0 var(--space-8); border-top: var(--stroke-hairline) solid var(--line); font-size: 13px; color: var(--ink-muted); }
+.br-foot__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6); }
+.br-foot__links .br-nav__link { display: inline-flex; align-items: center; gap: var(--space-1); min-height: 44px; padding: 0; }
+
+/* Сторінка-документ (політика конфіденційності) */
+.br-doc { border-top: 0; }
+.br-doc .br-h3 { margin-top: 40px; }
+
+/* Статус «Беру [1] новий бізнес» не вміщається поруч з 5 розділами на вужчих екранах */
+@media (max-width: 1400px) { .br-nav__tools .br-status { display: none; } }
+@media (max-width: 1060px) {
+  .br-menubtn { display: inline-flex; }
+  html[data-section] .br-brand__sub { display: none; }
+  html[data-section] .br-brand__where { display: block; }
+}
+@media (max-width: 760px) {
+  .br-nav__bar { min-height: 64px; gap: var(--space-3); }
+  .br-nav__theme { display: none; }
+  .br-page section[id], .br-page main[id] { scroll-margin-top: 72px; }
+  .br-foot__grid { grid-template-columns: 1fr; gap: 40px; padding: var(--space-12) 0 var(--space-8); }
+  .br-foot__cta { width: 100%; }
+  .br-page footer.br-foot { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+}

@@ -1,76 +1,45 @@
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 
+import '../components/mobile_menu.dart';
+import '../components/nav_watcher.dart';
 import '../components/theme_toggle.dart';
+import '../constants/nav.dart';
 
-/// Шапка: імʼя, розділи, мова, тема, кнопка запису.
+/// Шапка: імʼя, 5 розділів, тема, кнопка запису.
+/// На телефоні розділи ховаються в меню, а під іменем видно назву поточного розділу.
+/// Перемикач UA / EN повернемо разом з англійською версією (див. TODO.md).
 class SiteHeader extends StatelessComponent {
   const SiteHeader({super.key});
 
   @override
   Component build(BuildContext context) {
     return header(classes: 'br-nav', [
-      div(
-        classes: 'br-wrap',
-        styles: Styles(
-          raw: {
-            'display': 'flex',
-            'align-items': 'center',
-            'justify-content': 'space-between',
-            'gap': '16px',
-            'min-height': '72px',
-          },
+      div(classes: 'br-wrap br-nav__bar', [
+        a(href: '/#top', classes: 'br-brand', [
+          span(classes: 'br-brand__name', [.text('[Ім\'я Прізвище]')]),
+          span(classes: 'br-label br-brand__sub', [.text('AI-інженер з впровадження')]),
+          span(classes: 'br-label br-brand__where', attributes: {'aria-hidden': 'true'}, []),
+        ]),
+        nav(
+          classes: 'br-navlinks',
+          attributes: {'aria-label': 'Розділи сторінки'},
+          [
+            for (final s in navSections)
+              a(href: s.href, classes: 'br-nav__link', attributes: {'data-nav': s.key}, [.text(s.short)]),
+          ],
         ),
-        [
-          a(
-            href: '#top',
-            styles: Styles(
-              raw: {
-                'display': 'flex',
-                'flex-direction': 'column',
-                'gap': '2px',
-                'text-decoration': 'none',
-                'color': 'var(--ink)',
-              },
-            ),
-            [
-              span(styles: Styles(raw: {'font-size': '17px', 'font-weight': '700', 'letter-spacing': '-0.01em'}), [
-                .text('[Ім\'я Прізвище]'),
-              ]),
-              span(classes: 'br-label', styles: Styles(raw: {'font-size': '11px', 'line-height': '14px'}), [
-                .text('AI-інженер з впровадження'),
-              ]),
-            ],
-          ),
-          nav(
-            classes: 'br-navlinks',
-            attributes: {'aria-label': 'Розділи сторінки'},
-            [
-              a(href: '#examples', classes: 'br-nav__link', [.text('Приклади')]),
-              a(href: '#process', classes: 'br-nav__link', [.text('Як це працює')]),
-              a(href: '#demo', classes: 'br-nav__link', [.text('Демо')]),
-              a(href: '#about', classes: 'br-nav__link', [.text('Про мене')]),
-              a(href: '#faq', classes: 'br-nav__link', [.text('Питання')]),
-            ],
-          ),
-          div(styles: Styles(raw: {'display': 'flex', 'align-items': 'center', 'gap': '12px'}), [
-            span(classes: 'br-status br-status--open br-hide-md', [
-              span(classes: 'br-status__dot', attributes: {'aria-hidden': 'true'}, []),
-              .text('Беру [1] новий бізнес на [місяць]'),
-            ]),
-            div(
-              classes: 'br-lang',
-              attributes: {'role': 'group', 'aria-label': 'Мова сторінки'},
-              [
-                a(href: '/', attributes: {'aria-current': 'page', 'lang': 'uk'}, [.text('UA')]),
-                a(href: '#', attributes: {'aria-current': 'false', 'lang': 'en'}, [.text('EN')]),
-              ],
-            ),
-            const ThemeToggle(),
-            a(href: '#contact', classes: 'br-btn br-btn--primary br-hide-sm', [.text('Записатися на розмову')]),
+        div(classes: 'br-nav__tools', [
+          span(classes: 'br-status br-status--open br-hide-md', [
+            span(classes: 'br-status__dot', attributes: {'aria-hidden': 'true'}, []),
+            .text('Беру [1] новий бізнес на [місяць]'),
           ]),
-        ],
-      ),
+          div(classes: 'br-nav__theme', [const ThemeToggle()]),
+          a(href: contactHref, classes: 'br-btn br-btn--primary br-hide-sm', [.text('Записатися на розмову')]),
+          const MobileMenu(),
+        ]),
+      ]),
+      const NavWatcher(),
     ]);
   }
 }
