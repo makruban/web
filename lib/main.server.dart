@@ -21,6 +21,9 @@ void main() {
       },
       head: [
         script(content: themeBootScript),
+      // Шрифти потрібні вже на першому екрані — починаємо завантаження одразу.
+      for (final href in preloadFonts)
+        link(rel: 'preload', href: href, as: 'font', type: 'font/woff2', attributes: {'crossorigin': ''}),
         for (final href in stylesheets) link(rel: 'stylesheet', href: href),
       ],
       styles: globalStyles,

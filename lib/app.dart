@@ -1,7 +1,6 @@
 import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_router/jaspr_router.dart';
 
-import 'constants/fonts.dart';
 import 'constants/theme.dart';
 import 'pages/home.dart';
 
@@ -13,8 +12,8 @@ class App extends StatelessComponent {
   @override
   Component build(BuildContext context) {
     return .fragment([
-      // Атрибути на <html>: тема за замовчуванням і вибрана шрифтова пара.
-      Document.html(attributes: {'data-theme': defaultTheme, 'data-fonts': fontPair.id}),
+      // Атрибут на <html>: тема за замовчуванням.
+      Document.html(attributes: {'data-theme': defaultTheme}),
       Router(
         routes: [
           Route(

@@ -40,13 +40,13 @@ Workflow `.github/workflows/site.yml`:
 - `design/tokens.json`, `design/bundle.css` — копія з дизайн-системи byruban (джерело правди).
 - `web/styles/tokens.css` — змінні обох тем; тема — атрибут `data-theme` на `<html>` (за замовчуванням темна, вибір відвідувача зберігається в браузері).
 - `web/styles/bundle.css` — компоненти `br-` без змін.
-- `web/styles/site.css` — шрифтові пари, базові стилі, вимкнення анімацій при зменшенні руху.
+- `web/styles/site.css` — базові стилі, вимкнення анімацій при зменшенні руху.
+- `web/styles/page.css` — стилі сторінки з полотна.
 - `web/styles/fonts.css` і `web/fonts/` — шрифти woff2 з OFL.txt поруч.
 
-**Шрифти міняються одним рядком:** `const fontPair` у `lib/constants/fonts.dart`
-(`FontPair.arsenalGeist` або `FontPair.onestJetbrains`).
-
-JetBrains Mono зібрано з офіційного релізу 2.304: у версіях з Google Fonts і Fontsource немає знака ₴.
+**Шрифти:** Onest + JetBrains Mono, по одному легкому файлу woff2 (латиниця, українська абетка, ʼ ₴ №, вага 400–700),
+завантажуються заздалегідь через preload. Перезібрати: `python3 tool/subset_fonts.py` (інструкція в самому скрипті).
+JetBrains Mono береться з офіційного релізу 2.304: у версіях з Google Fonts і Fontsource немає знака ₴.
 
 ## Структура
 

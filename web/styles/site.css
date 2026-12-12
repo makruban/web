@@ -1,23 +1,5 @@
 /* Базові стилі сайту поверх tokens.css і bundle.css. */
 
-/* ---------- Шрифтові пари ----------
-   Пару вибирає константа fontPair у lib/constants/fonts.dart: вона ставить атрибут data-fonts на <html>.
-   «onest-jetbrains» — шрифти дизайн-системи без змін. */
-[data-fonts="arsenal-geist"] {
-  --font-sans: "Arsenal", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  /* Вирівнювання за висотою малих літер Onest, як на полотні. */
-  font-size-adjust: 0.527;
-}
-[data-fonts="onest-jetbrains"] {
-  --font-sans: "Onest", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-}
-/* Arsenal і так вузький, тому від'ємний трекінг заголовків і великих цифр послаблено (як на полотні). */
-[data-fonts="arsenal-geist"] .br-h1 { letter-spacing: -0.012em; }
-[data-fonts="arsenal-geist"] :is(.br-h2, .br-fig__value) { letter-spacing: -0.006em; }
-[data-fonts="arsenal-geist"] :is(.br-h3, .br-deploy__title, .br-metric__value, .br-result__value, .br-plan__price) { letter-spacing: 0; }
-
 /* ---------- База ---------- */
 html { background: var(--bg); color-scheme: dark; }
 html[data-theme="light"] { color-scheme: light; }

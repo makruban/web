@@ -10,6 +10,12 @@ const stylesheets = [
   'styles/page.css',
 ];
 
+/// Шрифти, які браузер завантажує заздалегідь (див. web/styles/fonts.css).
+const preloadFonts = [
+  'fonts/onest/onest.woff2',
+  'fonts/jetbrains-mono/jetbrains-mono.woff2',
+];
+
 /// Тема за замовчуванням — темна. Вибір відвідувача зберігається в браузері.
 const defaultTheme = 'dark';
 const themeStorageKey = 'byruban-theme';
