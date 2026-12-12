@@ -1,0 +1,81 @@
+/* Змінні дизайн-системи byruban (design/tokens.json).
+   Тема: атрибут data-theme="dark" | "light" на <html>; за замовчуванням темна.
+   Шрифтові змінні --font-sans і --font-mono задає styles/site.css за вибраною парою. */
+:root {
+  --font-sans: "Onest", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-32: 128px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+  --stroke-hairline: 1px;
+  --stroke-progress: 2px;
+  --blur-glass: 16px;
+  --size-container: 1200px;
+  --size-touch: 44px;
+  --size-grid: 48px;
+}
+:root, [data-theme="dark"] {
+  --bg: #0b0b0f;
+  --bg-alt: #121218;
+  --surface: #1a1a22;
+  --surface-2: #22222c;
+  --line: #2a2a35;
+  --line-strong: #6e6e7e;
+  --grid: #ffffff0d;
+  --glass: #0b0b0fcc;
+  --ink: #f2f0ea;
+  --ink-muted: #a6a4ae;
+  --accent: #ff5b1f;
+  --accent-ink: #ff7a45;
+  --accent-soft: #ff5b1f26;
+  --on-accent: #0b0b0f;
+  --live: #2ecc71;
+  --console-bg: #101016;
+  --console-line: #2a2a33;
+  --console-ink: #e8e6e0;
+  --console-muted: #9c9aa4;
+  --console-live: #2ecc71;
+  --console-accent: #ff7a45;
+  --focus: var(--accent-ink);
+  --link: var(--accent-ink);
+  --shadow-float: 0 12px 32px #00000080;
+  --focus-ring: 0 0 0 2px #0b0b0f, 0 0 0 4px #ff7a45;
+}
+[data-theme="light"] {
+  --bg: #f0eee9;
+  --bg-alt: #e8e5de;
+  --surface: #faf9f6;
+  --surface-2: #e2ded5;
+  --line: #d3cec3;
+  --line-strong: #78736a;
+  --grid: #1414140f;
+  --glass: #f0eee9cc;
+  --ink: #141414;
+  --ink-muted: #5a564e;
+  --accent: #e8501a;
+  --accent-ink: #a23408;
+  --accent-soft: #ff5b1f1f;
+  --on-accent: #0b0b0f;
+  --live: #11663a;
+  --console-bg: #101016;
+  --console-line: #2a2a33;
+  --console-ink: #e8e6e0;
+  --console-muted: #9c9aa4;
+  --console-live: #2ecc71;
+  --console-accent: #ff7a45;
+  --focus: var(--accent-ink);
+  --link: var(--accent-ink);
+  --shadow-float: 0 12px 32px #1414142e;
+  --focus-ring: 0 0 0 2px #f0eee9, 0 0 0 4px #a23408;
+}

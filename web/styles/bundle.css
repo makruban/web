@@ -1,0 +1,169 @@
+/* byruban — компоненти «Інженерного журналу».
+   Кожне значення — токен із tokens.json (tokens.css); тут не оголошено жодного токена.
+   Префікс класів: br-. Тема перемикається атрибутом data-theme="dark" | "light". */
+
+body { margin: 0; font-family: var(--font-sans); color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+
+/* ---------- Label: моно-лейбл і номер секції ---------- */
+.br-label { display: inline-flex; align-items: center; gap: var(--space-2); margin: 0; font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
+.br-label__index { color: var(--accent-ink); }
+.br-label__rule { display: inline-block; width: 24px; height: var(--stroke-hairline); background: var(--line-strong); }
+
+/* ---------- Button ---------- */
+.br-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--size-touch); padding: 0 var(--space-6); box-sizing: border-box; border-radius: var(--radius-md); border: var(--stroke-hairline) solid var(--line-strong); background: transparent; color: var(--ink); font-family: var(--font-sans); font-size: 16px; font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap; cursor: pointer; transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease; }
+.br-btn:hover { border-color: var(--ink); }
+.br-btn:active { transform: translateY(1px); }
+.br-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.br-btn--primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.br-btn--primary:hover { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.br-btn--primary:focus-visible { box-shadow: var(--focus-ring); }
+.br-btn--ghost { border-color: transparent; padding: 0 var(--space-3); }
+.br-btn--ghost:hover { border-color: var(--line-strong); }
+.br-btn--block { width: 100%; }
+.br-btn__arrow { font-family: var(--font-mono); font-weight: 500; }
+
+/* ---------- Status: LIVE · демо · приймаю ---------- */
+.br-status { display: inline-flex; align-items: center; gap: var(--space-2); height: 28px; padding: 0 var(--space-3); box-sizing: border-box; border-radius: var(--radius-full); border: var(--stroke-hairline) solid var(--line-strong); background: transparent; color: var(--ink-muted); font-family: var(--font-mono); font-size: 12px; line-height: 1; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.br-status__dot { width: 8px; height: 8px; flex: none; border-radius: var(--radius-full); background: currentColor; }
+.br-status--live { color: var(--live); border-color: var(--live); }
+.br-status--live .br-status__dot { animation: br-pulse 2s ease-in-out infinite; }
+.br-status--open { color: var(--accent-ink); border-color: var(--accent-ink); }
+.br-status--demo { border-style: dashed; }
+@keyframes br-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+/* ---------- Chip: стек і швидкі відповіді ---------- */
+.br-chip { display: inline-flex; align-items: center; height: 28px; padding: 0 var(--space-3); box-sizing: border-box; border-radius: var(--radius-sm); background: var(--surface-2); color: var(--ink); font-family: var(--font-mono); font-size: 13px; line-height: 1; white-space: nowrap; }
+.br-chip--action { min-height: var(--size-touch); height: auto; padding: 10px var(--space-4); border: var(--stroke-hairline) solid var(--line-strong); border-radius: var(--radius-full); background: transparent; color: var(--ink); font-family: var(--font-sans); font-size: 15px; line-height: 1.3; white-space: normal; text-align: left; cursor: pointer; transition: border-color .16s ease, background-color .16s ease; }
+.br-chip--action:hover { border-color: var(--accent-ink); background: var(--accent-soft); }
+.br-chip--action:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+/* ---------- Console: лог розгортання (завжди темна) ---------- */
+.br-console { background: var(--console-bg); color: var(--console-ink); border: var(--stroke-hairline) solid var(--console-line); border-radius: var(--radius-lg); overflow: hidden; font-family: var(--font-mono); font-size: 13px; line-height: 20px; }
+.br-console__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-bottom: var(--stroke-hairline) solid var(--console-line); color: var(--console-muted); font-size: 12px; letter-spacing: .04em; }
+.br-console__body { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-4); }
+.br-console__line { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: var(--space-3); }
+.br-console__time { color: var(--console-muted); }
+.br-console__num { color: var(--console-accent); }
+.br-console__ok { color: var(--console-live); }
+.br-console__foot { padding: 0 var(--space-4) var(--space-3); color: var(--console-muted); font-size: 12px; }
+.br-console--play .br-console__line { opacity: 0; animation: br-line .35s ease-out forwards; }
+@keyframes br-line { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* ---------- DeployCard: картка журналу розгортань ---------- */
+.br-deploy { display: flex; flex-direction: column; background: var(--surface); border: var(--stroke-hairline) solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
+.br-deploy__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-3); padding: var(--space-3) var(--space-6); border-bottom: var(--stroke-hairline) solid var(--line); background: var(--surface-2); font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-muted); }
+.br-deploy__body { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-6); flex: 1; }
+.br-deploy__context { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink-muted); }
+.br-deploy__title { margin: 0; font-size: 21px; line-height: 1.3; font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
+.br-deploy__list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: var(--space-1); color: var(--ink-muted); font-size: 15px; line-height: 1.55; }
+.br-deploy__metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap: var(--space-4); padding-top: var(--space-4); border-top: var(--stroke-hairline) dashed var(--line-strong); }
+.br-deploy__stack { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.br-deploy__foot { display: flex; padding: 0 var(--space-6) var(--space-6); }
+
+/* ---------- Metric: «до → після» ---------- */
+.br-metric { display: flex; flex-direction: column; gap: var(--space-1); }
+.br-metric__label { font-family: var(--font-mono); font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
+.br-metric__value { font-family: var(--font-mono); font-size: 26px; line-height: 1.15; font-weight: 500; letter-spacing: -.02em; color: var(--ink); }
+.br-metric__from { color: var(--ink-muted); }
+.br-metric__to { color: var(--accent-ink); }
+
+/* ---------- Chat: віджет AI-консультанта ---------- */
+.br-chat { display: flex; flex-direction: column; min-width: 0; background: var(--surface); border: var(--stroke-hairline) solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
+.br-chat__head { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-bottom: var(--stroke-hairline) solid var(--line); }
+.br-chat__avatar { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: var(--radius-full); background: var(--accent-soft); color: var(--accent-ink); font-size: 15px; font-weight: 700; }
+.br-chat__who { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.br-chat__name { font-size: 15px; line-height: 1.2; font-weight: 600; color: var(--ink); }
+.br-chat__meta { font-family: var(--font-mono); font-size: 12px; line-height: 1.3; color: var(--ink-muted); }
+.br-chat__log { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); }
+.br-chat__replies { display: flex; flex-wrap: wrap; gap: var(--space-2); padding: 0 var(--space-4) var(--space-4); }
+.br-chat__compose { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-4); border-top: var(--stroke-hairline) solid var(--line); }
+.br-chat__input { flex: 1; min-width: 0; min-height: var(--size-touch); box-sizing: border-box; padding: 0 var(--space-4); border-radius: var(--radius-md); border: var(--stroke-hairline) solid var(--line-strong); background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: 15px; }
+.br-chat__input::placeholder { color: var(--ink-muted); }
+.br-msg { max-width: 88%; padding: 10px 14px; border-radius: var(--radius-md); font-size: 15px; line-height: 1.5; color: var(--ink); }
+.br-msg--bot { align-self: flex-start; background: var(--surface-2); border-top-left-radius: var(--radius-sm); }
+.br-msg--user { align-self: flex-end; background: var(--ink); color: var(--bg); border-top-right-radius: var(--radius-sm); }
+.br-typing { align-self: flex-start; display: inline-flex; gap: 4px; padding: 14px; border-radius: var(--radius-md); background: var(--surface-2); }
+.br-typing span { width: 6px; height: 6px; border-radius: var(--radius-full); background: var(--ink-muted); animation: br-typing 1.2s ease-in-out infinite; }
+.br-typing span:nth-child(2) { animation-delay: .15s; }
+.br-typing span:nth-child(3) { animation-delay: .3s; }
+@keyframes br-typing { 0%, 60%, 100% { opacity: .3; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
+
+/* ---------- Product: картка товару в чаті ---------- */
+.br-products { display: flex; gap: var(--space-2); overflow-x: auto; padding-bottom: var(--space-1); align-self: stretch; }
+.br-product { flex: none; display: flex; flex-direction: column; width: 184px; background: var(--surface); border: var(--stroke-hairline) solid var(--line); border-radius: var(--radius-md); overflow: hidden; }
+.br-product__img { aspect-ratio: 4 / 3; display: grid; place-items: center; background: var(--surface-2); color: var(--ink-muted); font-family: var(--font-mono); font-size: 12px; }
+.br-product__body { display: flex; flex-direction: column; gap: 4px; padding: var(--space-3); }
+.br-product__name { font-size: 14px; line-height: 1.3; font-weight: 600; color: var(--ink); }
+.br-product__meta { font-family: var(--font-mono); font-size: 12px; line-height: 1.4; color: var(--ink-muted); }
+.br-product__price { font-family: var(--font-mono); font-size: 15px; font-weight: 600; color: var(--ink); }
+
+/* ---------- Figure: велика цифра з підписом і джерелом ---------- */
+.br-fig { display: flex; flex-direction: column; gap: var(--space-3); margin: 0; padding-top: var(--space-4); border-top: var(--stroke-hairline) solid var(--line-strong); }
+.br-fig__label { font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
+.br-fig__value { font-family: var(--font-mono); font-size: 64px; line-height: 1; font-weight: 500; letter-spacing: -.03em; color: var(--accent-ink); }
+.br-fig__text { margin: 0; font-size: 17px; line-height: 1.5; color: var(--ink); }
+.br-fig__source { font-family: var(--font-mono); font-size: 12px; line-height: 1.5; color: var(--ink-muted); }
+
+/* ---------- Rail: етапи й «ворота» ---------- */
+.br-rail { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: var(--space-8) 0; margin: 0; padding: 0; list-style: none; }
+.br-stage { position: relative; display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-6) var(--space-6) 0 0; border-top: var(--stroke-progress) solid var(--line-strong); }
+.br-stage--done { border-top-color: var(--accent); }
+.br-stage__gate { position: absolute; top: -8px; left: -7px; width: 12px; height: 12px; transform: rotate(45deg); background: var(--bg); border: var(--stroke-progress) solid var(--accent); }
+.br-stage__when { font-family: var(--font-mono); font-size: 12px; line-height: 16px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-muted); }
+.br-stage__name { margin: 0; font-size: 20px; line-height: 1.3; font-weight: 600; color: var(--ink); }
+.br-stage__text { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-muted); }
+.br-stage__out { margin-top: var(--space-2); font-family: var(--font-mono); font-size: 13px; line-height: 1.4; color: var(--accent-ink); }
+.br-stage__gatetext { font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--ink); }
+
+/* ---------- Faq: акордеон на <details> ---------- */
+.br-faq { border-top: var(--stroke-hairline) solid var(--line); }
+.br-faq__item { border-bottom: var(--stroke-hairline) solid var(--line); }
+.br-faq__q { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-6); padding: var(--space-6) 0; cursor: pointer; list-style: none; font-size: 19px; line-height: 1.4; font-weight: 600; color: var(--ink); }
+.br-faq__q::-webkit-details-marker { display: none; }
+.br-faq__q::after { content: "+"; flex: none; font-family: var(--font-mono); font-size: 20px; font-weight: 500; color: var(--accent-ink); }
+.br-faq__item[open] > .br-faq__q::after { content: "\2212"; }
+.br-faq__q:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--radius-sm); }
+.br-faq__a { margin: 0; padding: 0 0 var(--space-6); max-width: 72ch; font-size: 17px; line-height: 1.6; color: var(--ink-muted); }
+
+/* ---------- Compare: таблиця порівняння ---------- */
+.br-compare { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; }
+.br-compare th, .br-compare td { padding: var(--space-4); text-align: left; vertical-align: top; border-bottom: var(--stroke-hairline) solid var(--line); }
+.br-compare thead th { font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-muted); background: var(--surface-2); }
+.br-compare tbody th { font-weight: 600; color: var(--ink); white-space: nowrap; }
+.br-compare td { color: var(--ink-muted); }
+.br-compare__fde th, .br-compare__fde td { background: var(--accent-soft); color: var(--ink); }
+.br-compare__fde th { color: var(--accent-ink); }
+
+/* ---------- Range: повзунок калькулятора ---------- */
+.br-range { display: flex; flex-direction: column; gap: var(--space-2); }
+.br-range__top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+.br-range__label { font-size: 15px; line-height: 1.4; color: var(--ink); }
+.br-range__value { font-family: var(--font-mono); font-size: 18px; font-weight: 500; color: var(--accent-ink); white-space: nowrap; }
+.br-range__input { width: 100%; height: var(--size-touch); margin: 0; accent-color: var(--accent); cursor: pointer; background: transparent; }
+.br-range__input:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--radius-sm); }
+
+/* ---------- Field: поле форми ---------- */
+.br-field { display: flex; flex-direction: column; gap: var(--space-2); }
+.br-field__label { font-size: 14px; line-height: 1.4; font-weight: 600; color: var(--ink); }
+.br-field__input { min-height: var(--size-touch); box-sizing: border-box; padding: 10px var(--space-4); border-radius: var(--radius-md); border: var(--stroke-hairline) solid var(--line-strong); background: var(--surface); color: var(--ink); font-family: var(--font-sans); font-size: 16px; line-height: 1.4; }
+.br-field__input::placeholder { color: var(--ink-muted); }
+.br-field__input:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+textarea.br-field__input { min-height: 112px; resize: vertical; }
+
+/* ---------- Nav: скляна навігація ---------- */
+.br-nav { position: sticky; top: 0; z-index: 20; background: var(--glass); -webkit-backdrop-filter: blur(var(--blur-glass)); backdrop-filter: blur(var(--blur-glass)); border-bottom: var(--stroke-hairline) solid var(--line); }
+.br-nav__link { color: var(--ink-muted); font-size: 15px; text-decoration: none; padding: 10px 2px; }
+.br-nav__link:hover { color: var(--ink); }
+.br-nav__link:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--radius-sm); }
+
+/* ---------- Утиліти ---------- */
+.br-gridbg { background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: var(--size-grid) var(--size-grid); }
+.br-link { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+.br-link:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: 2px; }
+.br-placeholder { display: grid; place-items: center; text-align: center; padding: var(--space-6); border: var(--stroke-hairline) dashed var(--line-strong); border-radius: var(--radius-lg); color: var(--ink-muted); font-family: var(--font-mono); font-size: 13px; line-height: 1.5; background: var(--bg-alt); }
+
+@media (prefers-reduced-motion: reduce) {
+  .br-status--live .br-status__dot, .br-typing span { animation: none; }
+  .br-console--play .br-console__line { opacity: 1; animation: none; }
+  .br-btn, .br-chip--action { transition: none; }
+}

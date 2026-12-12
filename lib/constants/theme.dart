@@ -1,11 +1,26 @@
 import 'package:jaspr/dom.dart';
 
-/// Глобальні стилі. Кольори, шрифти й компоненти дизайн-системи byruban
-/// (tokens.json, bundle.css) додаються на кроці 2.
-List<StyleRule> get globalStyles => [
-  css('html, body').styles(
-    padding: .zero,
-    margin: .zero,
-    fontFamily: FontFamilies.sansSerif,
-  ),
+/// Таблиці стилів сайту в порядку підключення:
+/// шрифти → токени дизайн-системи → компоненти br- → базові стилі сайту.
+const stylesheets = [
+  'styles/fonts.css',
+  'styles/tokens.css',
+  'styles/bundle.css',
+  'styles/site.css',
 ];
+
+/// Тема за замовчуванням — темна. Вибір відвідувача зберігається в браузері.
+const defaultTheme = 'dark';
+const themeStorageKey = 'byruban-theme';
+
+/// Скрипт у `<head>`: застосовує збережену тему ще до показу сторінки,
+/// щоб світла тема не блимала темною при завантаженні.
+const themeBootScript = '''
+try {
+  var t = localStorage.getItem('$themeStorageKey');
+  if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+} catch (e) {}
+''';
+
+/// Додаткові глобальні стилі з Dart (основні стилі — у web/styles/).
+List<StyleRule> get globalStyles => [];

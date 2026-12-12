@@ -1,6 +1,7 @@
 /// Точка входу для збирання сторінок (виконується лише під час `jaspr build`).
 library;
 
+import 'package:jaspr/dom.dart';
 import 'package:jaspr/server.dart';
 
 import 'app.dart';
@@ -15,7 +16,12 @@ void main() {
     title: 'byruban.com',
     meta: {
       'description': '[Опис сторінки для пошуку й соцмереж]',
+      'color-scheme': 'dark light',
     },
+    head: [
+      script(content: themeBootScript),
+      for (final href in stylesheets) link(rel: 'stylesheet', href: href),
+    ],
     styles: globalStyles,
     body: const App(),
   ));
