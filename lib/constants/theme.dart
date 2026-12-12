@@ -10,6 +10,7 @@ const stylesheets = [
   'styles/page.css',
   'styles/day.css',
   'styles/nav.css',
+  'styles/sleep.css',
 ];
 
 /// Шрифти, які браузер завантажує заздалегідь (див. web/styles/fonts.css).

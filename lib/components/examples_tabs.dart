@@ -4,6 +4,8 @@ import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 import 'package:universal_web/web.dart' as web;
 
+import 'sleep_chat.dart';
+
 /// «Впізнайте свій бізнес»: вкладки з прикладами й анімованими схемами.
 /// Кнопка «Повторити» перезапускає анімацію схеми.
 @client
@@ -108,7 +110,7 @@ class _ExamplesTabsState extends State<ExamplesTabs> {
         attributes: {'role': 'tabpanel'},
         [
           if (showCafe)
-            div(classes: 'br-recog__panel', [
+            div(classes: 'br-recog__panel br-recog__panel--sleep', [
               div(classes: 'br-story', [
                 div(classes: 'br-story__group', [
                   p(classes: 'br-story__k', [.text('Зараз')]),
@@ -136,108 +138,13 @@ class _ExamplesTabsState extends State<ExamplesTabs> {
                     ]),
                   ]),
                 ]),
-                p(classes: 'br-story__win', [.text('Вільні вечори — і жодного «молоко закінчилося» посеред ранку.')]),
-              ]),
-              div(classes: 'br-viz', [
-                div(classes: 'br-viz__top', [
-                  p(classes: 'br-viz__title', [.text('Поки ви спали')]),
-                  Component.element(
-                    tag: 'button',
-                    classes: 'br-replay',
-                    attributes: {'type': 'button'},
-                    events: {'click': replay},
-                    children: [.text('Повторити')],
-                  ),
-                ]),
-                div(classes: 'br-night__sky', [
-                  span(styles: Styles(raw: {'display': 'inline-flex', 'align-items': 'center', 'gap': '6px'}), [
-                    Component.element(
-                      tag: 'svg',
-                      attributes: {
-                        'width': '16',
-                        'height': '16',
-                        'viewBox': '0 0 24 24',
-                        'fill': 'none',
-                        'stroke': 'currentColor',
-                        'stroke-width': '1.6',
-                        'stroke-linecap': 'round',
-                        'stroke-linejoin': 'round',
-                        'aria-hidden': 'true',
-                      },
-                      children: [
-                        Component.element(
-                          tag: 'path',
-                          attributes: {'d': 'M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z'},
-                        ),
-                      ],
-                    ),
-                    .text('22:00'),
-                  ]),
-                  span(classes: 'br-night__line', attributes: {'aria-hidden': 'true'}, []),
-                  span(styles: Styles(raw: {'display': 'inline-flex', 'align-items': 'center', 'gap': '6px'}), [
-                    .text('08:00'),
-                    Component.element(
-                      tag: 'svg',
-                      attributes: {
-                        'width': '16',
-                        'height': '16',
-                        'viewBox': '0 0 24 24',
-                        'fill': 'none',
-                        'stroke': 'currentColor',
-                        'stroke-width': '1.6',
-                        'stroke-linecap': 'round',
-                        'aria-hidden': 'true',
-                      },
-                      children: [
-                        Component.element(tag: 'circle', attributes: {'cx': '12', 'cy': '12', 'r': '4.5'}),
-                        Component.element(tag: 'path', attributes: {'d': 'M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2'}),
-                      ],
-                    ),
-                  ]),
-                ]),
-                div(classes: 'br-night__evs', [
-                  div(classes: 'br-night__ev br-pop', [
-                    span(classes: 'br-night__t', [.text('22:14')]),
-                    div(classes: 'br-night__msgs', [
-                      span(classes: 'br-night__ch', [.text('Instagram')]),
-                      div(classes: 'br-msg br-msg--user', [.text('Ви завтра працюєте з восьмої?')]),
-                      div(classes: 'br-msg br-msg--bot br-pop', [.text('Так, з 8:00 до 21:00. Чекаємо на вас!')]),
-                    ]),
-                  ]),
-                  div(classes: 'br-night__ev br-pop', [
-                    span(classes: 'br-night__t', [.text('23:02')]),
-                    div(classes: 'br-night__msgs', [
-                      span(classes: 'br-night__ch', [.text('Telegram')]),
-                      div(classes: 'br-msg br-msg--user', [.text('Можна замовити торт на суботу?')]),
-                      div(classes: 'br-msg br-msg--bot br-pop', [
-                        .text('Так! Записав передзамовлення: «Наполеон», субота, 12:00.'),
-                      ]),
-                    ]),
-                  ]),
-                  div(classes: 'br-night__ev br-pop', [
-                    span(classes: 'br-night__t', [.text('01:47')]),
-                    div(classes: 'br-night__msgs', [
-                      span(classes: 'br-night__ch', [.text('Instagram')]),
-                      div(classes: 'br-msg br-msg--user', [.text('У вас є безлактозне молоко?')]),
-                      div(classes: 'br-msg br-msg--bot br-pop', [
-                        .text('Є безлактозне й вівсяне — для будь-якого напою.'),
-                      ]),
-                    ]),
-                  ]),
-                  div(classes: 'br-night__ev br-pop', [
-                    span(classes: 'br-night__t', [.text('06:55')]),
-                    div(classes: 'br-night__msgs', [
-                      span(classes: 'br-night__ch', [.text('Відгук у Google')]),
-                      div(classes: 'br-msg br-msg--user', [.text('2 зірки: «Довго чекав на каву».')]),
-                      div(classes: 'br-msg br-msg--bot br-pop', [.text('Передав власнику: потрібна ваша відповідь.')]),
-                    ]),
-                  ]),
-                ]),
-                div(classes: 'br-night__sum br-pop', [
-                  span(classes: 'br-night__ch', [.text('07:30 · ранковий підсумок')]),
-                  strong([.text('14 питань · 3 передзамовлення · 1 відгук чекає на вас')]),
+                div(classes: 'br-story__group', [
+                  p(classes: 'br-story__k', [.text('Що це дає')]),
+                  p(classes: 'br-story__win', [.text('Вільні вечори — і жодного «молоко закінчилося» посеред ранку.')]),
                 ]),
               ]),
+              // «Поки ви спали» — самостійний блок зі своєю кнопкою «Повторити».
+              const SleepChat(),
             ]),
           if (showChain)
             div(classes: 'br-recog__panel', [
