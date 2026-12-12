@@ -1,0 +1,78 @@
+# Збирання й публікація byruban.com на GitHub Pages.
+#
+# - Push або PR у development: сайт лише збирається (перевірка, що нічого не зламано).
+# - Push у main: сайт збирається і публікується, АЛЕ лише коли в репозиторії
+#   є змінна PAGES_DEPLOY зі значенням true (Settings → Secrets and variables → Actions → Variables).
+#   Поки змінної немає, публікація пропускається — нічого не змінюється на byruban.com.
+# - Перед першою публікацією: Settings → Pages → Source = «GitHub Actions».
+
+name: Сайт
+
+on:
+  push:
+    branches: [main, development]
+  pull_request:
+    branches: [main, development]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Jaspr 0.23.5 поки не сумісний з Dart 3.14.
+  DART_VERSION: 3.13.7
+  JASPR_CLI_VERSION: 0.23.5
+
+jobs:
+  build:
+    name: Збирання
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: ${{ env.DART_VERSION }}
+
+      - name: Залежності
+        run: |
+          dart pub get
+          dart pub global activate jaspr_cli ${{ env.JASPR_CLI_VERSION }}
+
+      - name: Перевірка коду
+        run: dart analyze
+
+      - name: Збирання сайту
+        run: jaspr build
+
+      - name: Прибрати службові файли зі збірки
+        run: |
+          rm -rf build/jaspr/packages build/jaspr/.dart_tool build/jaspr/.build.manifest
+          test -f build/jaspr/index.html
+          test -f build/jaspr/CNAME
+          test -f build/jaspr/card.html
+          test -f build/jaspr/privacy.html
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: build/jaspr
+
+  deploy:
+    name: Публікація на byruban.com
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.PAGES_DEPLOY == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v6
+      - id: deployment
+        uses: actions/deploy-pages@v5

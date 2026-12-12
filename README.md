@@ -18,6 +18,23 @@ jaspr serve   # http://localhost:8080
 jaspr build   # готовий сайт у build/jaspr/
 ```
 
+## Публікація
+
+Workflow `.github/workflows/site.yml`:
+
+- push або PR у `development` — сайт лише збирається (перевірка);
+- push у `main` — збирається й публікується на byruban.com, **лише якщо** змінна репозиторію `PAGES_DEPLOY` = `true`.
+  Поки змінної немає, публікація пропускається.
+
+Перший реліз:
+
+1. Settings → Pages → Source: «GitHub Actions» (зараз — «Deploy from a branch», `main`). Custom domain byruban.com має лишитися.
+2. Settings → Secrets and variables → Actions → Variables: `PAGES_DEPLOY` = `true`.
+3. PR з `development` у `main`, злиття.
+
+Порядок важливий: якщо злити в `main` до кроку 1, GitHub Pages опублікує сирі файли репозиторію замість зібраного сайту.
+Стара версія — мітка `v1` на коміті 174436e.
+
 ## Дизайн-система
 
 - `design/tokens.json`, `design/bundle.css` — копія з дизайн-системи byruban (джерело правди).
