@@ -23,9 +23,9 @@ class TrustSection extends StatelessComponent {
           [
             div(classes: 'br-tile', [
               span(classes: 'br-tile__n', [.text('01')]),
-              h3(classes: 'br-h3', [.text('Фіксована ціна')]),
+              h3(classes: 'br-h3', [.text('Ціна до початку роботи')]),
               p(classes: 'br-small', [
-                .text('Ціну називаю до старту, після тижня у вашому бізнесі. Без «а ось це коштує окремо».'),
+                .text('Спершу розбираємося у вашому бізнесі, потім домовляємося про ціну, і тільки тоді починаємо.'),
               ]),
             ]),
             div(classes: 'br-tile', [

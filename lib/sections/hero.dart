@@ -40,7 +40,7 @@ class HeroSection extends StatelessComponent {
               a(href: '#examples', classes: 'br-btn', [.text('Подивитися приклади')]),
             ]),
             ul(classes: 'br-facts', [
-              li(classes: 'br-fact', [.text('Фіксована ціна до старту')]),
+              li(classes: 'br-fact', [.text('Ціна до початку роботи')]),
               li(classes: 'br-fact', [.text('Працює з тим, що у вас уже є')]),
               li(classes: 'br-fact', [.text('Одна людина від розмови до результату')]),
               li(classes: 'br-fact', [.text('Усі доступи й налаштування — ваші')]),

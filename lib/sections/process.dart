@@ -33,7 +33,7 @@ class ProcessSection extends StatelessComponent {
             h3(classes: 'br-h3', [.text('Тиждень у вашому бізнесі')]),
             p(classes: 'br-small', [
               .text(
-                'Дивлюся, як усе працює насправді: каса, месенджери, таблиці, люди. Рахуємо, скільки коштує рутина, і фіксуємо ціну.',
+                'Дивлюся, як усе працює насправді: каса, месенджери, таблиці, люди. Рахуємо, скільки коштує рутина, і домовляємося про ціну.',
               ),
             ]),
             span(classes: 'br-step__time', [.text('Ваш час: ~2 год')]),
@@ -58,7 +58,7 @@ class ProcessSection extends StatelessComponent {
         p(
           classes: 'br-mono',
           styles: Styles(raw: {'margin': '32px 0 0', 'font-size': '13px', 'color': 'var(--ink-muted)'}),
-          [.text('Ціну фіксуємо до старту · [ваші умови оплати]')],
+          [.text('Ціна — до початку роботи · [ваші умови оплати]')],
         ),
       ]),
     ]);
