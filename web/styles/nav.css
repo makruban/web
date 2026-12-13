@@ -12,11 +12,12 @@
 .br-brand__name { white-space: nowrap; }
 .br-navlinks .br-nav__link { white-space: nowrap; }
 .br-nav__tools { display: flex; align-items: center; gap: var(--space-3); flex: none; }
-.br-nav { position: sticky; }
-/* Розмиття тла — на псевдоелементі: backdrop-filter на самій шапці зробив би її
-   контейнером для position: fixed, і меню не змогло б зайняти весь екран. */
-.br-page .br-nav { -webkit-backdrop-filter: none; backdrop-filter: none; background: transparent; }
-.br-page .br-nav::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--glass); -webkit-backdrop-filter: blur(var(--blur-glass)); backdrop-filter: blur(var(--blur-glass)); }
+/* Шапка закріплена впритул до верху вікна (position: fixed, а не sticky) з непрозорим фоном.
+   Sticky-шапка в Safari на iPhone з'їжджала, коли ховається панель адреси, і над нею
+   прокручувався контент. Відступ зверху враховує виріз екрана (safe-area). */
+.br-page { --nav-h: 73px; padding-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px)); }
+.br-page .br-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 30; padding-top: env(safe-area-inset-top, 0px); background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.br-page section[id], .br-page main[id] { scroll-margin-top: calc(var(--nav-h) + 8px + env(safe-area-inset-top, 0px)); }
 
 /* Поточний розділ у шапці */
 .br-page a.br-nav__link[aria-current] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); }
@@ -31,7 +32,7 @@
 .br-menubtn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 
 /* Мобільне меню на весь екран */
-.br-menu { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; gap: var(--space-6); padding: var(--space-4) var(--space-4) calc(var(--space-6) + env(safe-area-inset-bottom)); background: var(--bg); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; animation: br-menu-in .22s cubic-bezier(.2, .7, .2, 1) both; }
+.br-menu { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; gap: var(--space-6); padding: calc(var(--space-4) + env(safe-area-inset-top, 0px)) var(--space-4) calc(var(--space-6) + env(safe-area-inset-bottom, 0px)); background: var(--bg); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; animation: br-menu-in .22s cubic-bezier(.2, .7, .2, 1) both; }
 @keyframes br-menu-in { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
 .br-menu__top { display: flex; align-items: center; justify-content: space-between; min-height: 56px; border-bottom: var(--stroke-hairline) solid var(--line); }
 .br-menu__list { margin: 0; padding: 0; list-style: none; }
@@ -86,7 +87,7 @@ html[data-menu="open"] .br-page .br-mobilecta { visibility: hidden; }
 @media (max-width: 760px) {
   .br-nav__bar { min-height: 64px; gap: var(--space-3); }
   .br-nav__theme { display: none; }
-  .br-page section[id], .br-page main[id] { scroll-margin-top: 72px; }
+  .br-page { --nav-h: 65px; }
   .br-foot__grid { grid-template-columns: 1fr; gap: 40px; padding: var(--space-12) 0 var(--space-8); }
   .br-foot__cta { width: 100%; }
   .br-page footer.br-foot { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
