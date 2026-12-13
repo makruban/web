@@ -32,9 +32,9 @@ const _pairs = [
 /// - `is-play` — запуск, коли на екрані 40% блоку;
 /// - `is-off` — блок поза екраном, анімації на паузі.
 ///
-/// Тут немає `@client`, бо блок стоїть усередині клієнтського компонента ExamplesTabs,
-/// а вкладені `@client` Jaspr не дозволяє. Щоб поставити його в статичну частину сторінки,
-/// загорніть у власний маленький `@client`-компонент.
+/// Тут немає `@client`, щоб блок можна було вкласти в інший клієнтський компонент
+/// (вкладені `@client` Jaspr не дозволяє). У статичній частині сторінки його
+/// загортає SleepBlock (lib/components/sleep_block.dart).
 class SleepChat extends StatefulComponent {
   const SleepChat({this.id = 'sleep-chat', super.key});
 

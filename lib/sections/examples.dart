@@ -1,9 +1,11 @@
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 
-import '../components/examples_tabs.dart';
+import '../components/screens_gallery.dart';
 
-/// Блок 04 · Приклади.
+/// Блок 04 · Приклади: «Різні бізнеси, однакова рутина».
+/// Галерея намальованих екранів: телефон, CRM, облік, панель мережі, записи.
+/// Людина нічого не обирає, щоб побачити все; фільтри лише допомагають знайти своє.
 class ExamplesSection extends StatelessComponent {
   const ExamplesSection({super.key});
 
@@ -17,14 +19,16 @@ class ExamplesSection extends StatelessComponent {
             span(classes: 'br-label__rule', attributes: {'aria-hidden': 'true'}, []),
             .text('Приклади'),
           ]),
-          h2(classes: 'br-h2', [.text('Впізнайте свій бізнес')]),
-          p(classes: 'br-p', [
+          h2(classes: 'br-h2', [.text('Різні бізнеси, однакова рутина')]),
+          p(classes: 'br-p sc-sub', [.text('Знайдіть свою і подивіться, що з нею може робити AI.')]),
+          p(classes: 'br-p sc-lead', [
             .text(
-              'Я працюю з будь-яким бізнесом. Ось як це виглядає в кількох із них. Цифри на схемах — демо-сценарій, а не реальний кейс.',
+              'Так AI-помічник виглядає у звичних програмах: на телефоні, в CRM і в обліку. '
+              'Це ілюстрації з вигаданими даними — ваші екрани будуть під ваш процес.',
             ),
           ]),
         ]),
-        const ExamplesTabs(),
+        const ScreensGallery(),
       ]),
     ]);
   }

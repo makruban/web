@@ -77,3 +77,4 @@
 @media (max-width: 767px) { .br-recog__panel--sleep { padding: var(--space-6) var(--space-3); } }
 @media (min-width: 768px) { .br-recog__panel--sleep { grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); gap: var(--space-6); } }
 @media (min-width: 1024px) { .br-recog__panel--sleep { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: var(--space-12); } }
+.sl-center { display: flex; justify-content: center; }

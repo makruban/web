@@ -8,6 +8,7 @@ import '../sections/hero.dart';
 import '../sections/day.dart';
 import '../sections/why.dart';
 import '../sections/examples.dart';
+import '../sections/sleep.dart';
 import '../sections/who.dart';
 import '../sections/process.dart';
 import '../sections/demo.dart';
@@ -33,6 +34,7 @@ class Home extends StatelessComponent {
         const HeroSection(),
         const DaySection(),
         const WhySection(),
+        const SleepSection(),
         const ExamplesSection(),
         const WhoSection(),
         const ProcessSection(),
