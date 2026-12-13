@@ -23,10 +23,10 @@ class ProcessSection extends StatelessComponent {
             h3(classes: 'br-h3', [.text('Розмова')]),
             p(classes: 'br-small', [
               .text(
-                '30 хвилин, безкоштовно. Розповідаєте, що забирає час. Я чесно кажу, що з цього варто віддати AI, а що ні.',
+                'Розповідаєте, що забирає час. Я чесно кажу, що з цього варто віддати AI, а що ні.',
               ),
             ]),
-            span(classes: 'br-step__time', [.text('Ваш час: 30 хв')]),
+            span(classes: 'br-step__time', [.text('Ваш час: одна розмова')]),
           ]),
           li(classes: 'br-step', [
             span(classes: 'br-step__n', [.text('2')]),
