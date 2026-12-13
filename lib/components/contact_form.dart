@@ -19,7 +19,8 @@ class ContactForm extends StatefulComponent {
   State<ContactForm> createState() => _ContactFormState();
 }
 
-enum _Stage { idle, sending, sent, failed }
+/// offline — адреса посередника ще не задана: форма нічого не надсилає і просить написати в месенджер.
+enum _Stage { idle, sending, sent, failed, offline }
 
 /// Найбільша довжина полів. Ті самі значення перевіряє посередник (worker/src/index.js, LIMITS).
 const _maxName = 100;
@@ -50,36 +51,37 @@ class _ContactFormState extends State<ContactForm> {
   }
 
   Future<void> _send() async {
-    setState(() => stage = _Stage.sending);
-    var ok = false;
     if (leadEndpoint.isEmpty) {
       web.console.warn('Форма: не задана адреса посередника (leadEndpoint у lib/constants/contacts.dart).'.toJS);
-    } else {
-      try {
-        final payload = jsonEncode({
-          'name': _value('f-name'),
-          'contact': _value('f-contact'),
-          'company': _value('f-company'),
-          'process': _value('f-process'),
-          'website': _value('f-website'),
-          'elapsed': DateTime.now().difference(_shownAt).inMilliseconds,
-        });
-        final headers = web.Headers()..append('Content-Type', 'application/json');
-        final res = await web.window
-            .fetch(
-              leadEndpoint.toJS,
-              web.RequestInit(
-                method: 'POST',
-                headers: headers,
-                body: payload.toJS,
-                signal: web.AbortSignal.timeout(15000),
-              ),
-            )
-            .toDart;
-        ok = res.ok;
-      } catch (_) {
-        ok = false;
-      }
+      setState(() => stage = _Stage.offline);
+      return;
+    }
+    setState(() => stage = _Stage.sending);
+    var ok = false;
+    try {
+      final payload = jsonEncode({
+        'name': _value('f-name'),
+        'contact': _value('f-contact'),
+        'company': _value('f-company'),
+        'process': _value('f-process'),
+        'website': _value('f-website'),
+        'elapsed': DateTime.now().difference(_shownAt).inMilliseconds,
+      });
+      final headers = web.Headers()..append('Content-Type', 'application/json');
+      final res = await web.window
+          .fetch(
+            leadEndpoint.toJS,
+            web.RequestInit(
+              method: 'POST',
+              headers: headers,
+              body: payload.toJS,
+              signal: web.AbortSignal.timeout(15000),
+            ),
+          )
+          .toDart;
+      ok = res.ok;
+    } catch (_) {
+      ok = false;
     }
     setState(() => stage = ok ? _Stage.sent : _Stage.failed);
     if (ok) {
@@ -192,6 +194,14 @@ class _ContactFormState extends State<ContactForm> {
                 attributes: {'role': 'alert'},
                 [
                   .text('Не вдалося надіслати заявку. Спробуйте ще раз або напишіть мені в месенджер, кнопки нижче.'),
+                ],
+              ),
+            if (stage == _Stage.offline)
+              p(
+                classes: 'br-formError',
+                attributes: {'role': 'alert'},
+                [
+                  .text('Форма поки не приймає заявки. Напишіть мені, будь ласка, в месенджер, кнопки нижче.'),
                 ],
               ),
             Component.element(
