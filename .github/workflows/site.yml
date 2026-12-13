@@ -61,6 +61,22 @@ jobs:
         with:
           path: build/jaspr
 
+  worker:
+    # Посередник, що пересилає заявки з форми в Telegram (папка worker/).
+    # Тут лише тести; розгортається він окремо, з Mac, див. worker/README.md.
+    name: Посередник заявок · тести
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Тести
+        working-directory: worker
+        run: node --test
+
   deploy:
     name: Публікація на byruban.com
     needs: build
