@@ -35,7 +35,7 @@ class SiteHeader extends StatelessComponent {
             .text('Беру [1] новий бізнес на [місяць]'),
           ]),
           div(classes: 'br-nav__theme', [const ThemeToggle()]),
-          a(href: contactHref, classes: 'br-btn br-btn--primary br-hide-sm', [.text('Записатися на розмову')]),
+          a(href: contactHref, classes: 'br-btn br-btn--primary br-hide-sm', [.text('Напишіть мені')]),
           const MobileMenu(),
         ]),
       ]),
