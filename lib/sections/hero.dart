@@ -12,7 +12,7 @@ class HeroSection extends StatelessComponent {
         div(classes: 'br-heroGrid', [
           div(styles: Styles(raw: {'display': 'flex', 'flex-direction': 'column', 'min-width': '0'}), [
             p(classes: 'br-label', [
-              span(classes: 'br-label__index', [.text('01 / 12')]),
+              span(classes: 'br-label__index', [.text('01 / 11')]),
               span(classes: 'br-label__rule', attributes: {'aria-hidden': 'true'}, []),
               .text('AI для бізнесу · [Місто]'),
             ]),

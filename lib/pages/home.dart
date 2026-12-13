@@ -12,7 +12,6 @@ import '../sections/sleep.dart';
 import '../sections/who.dart';
 import '../sections/process.dart';
 import '../sections/demo.dart';
-import '../sections/calc.dart';
 import '../sections/trust.dart';
 import '../sections/about.dart';
 import '../sections/faq.dart';
@@ -39,7 +38,6 @@ class Home extends StatelessComponent {
         const WhoSection(),
         const ProcessSection(),
         const DemoSection(),
-        const CalcSection(),
         const TrustSection(),
         const AboutSection(),
         const FaqSection(),

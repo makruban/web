@@ -11,7 +11,7 @@ class TrustSection extends StatelessComponent {
       div(classes: 'br-wrap', [
         div(classes: 'br-head br-reveal', [
           p(classes: 'br-label', [
-            span(classes: 'br-label__index', [.text('09 / 12')]),
+            span(classes: 'br-label__index', [.text('08 / 11')]),
             span(classes: 'br-label__rule', attributes: {'aria-hidden': 'true'}, []),
             .text('Без ризику'),
           ]),

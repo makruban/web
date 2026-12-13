@@ -5,7 +5,6 @@
 // Generated with jaspr_builder
 
 import 'package:jaspr/server.dart';
-import 'package:byruban/components/calculator.dart' as _calculator;
 import 'package:byruban/components/chat_demo.dart' as _chat_demo;
 import 'package:byruban/components/contact_form.dart' as _contact_form;
 import 'package:byruban/components/day_demo.dart' as _day_demo;
@@ -34,7 +33,6 @@ import 'package:byruban/components/theme_toggle.dart' as _theme_toggle;
 ServerOptions get defaultServerOptions => ServerOptions(
   clientId: 'main.client.dart.js',
   clients: {
-    _calculator.Calculator: ClientTarget<_calculator.Calculator>('calculator'),
     _chat_demo.ChatDemo: ClientTarget<_chat_demo.ChatDemo>('chat_demo'),
     _contact_form.ContactForm: ClientTarget<_contact_form.ContactForm>(
       'contact_form',

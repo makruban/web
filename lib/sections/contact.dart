@@ -19,7 +19,7 @@ class ContactSection extends StatelessComponent {
           div(classes: 'br-contact', [
             div(classes: 'br-head br-reveal', [
               p(classes: 'br-label', [
-                span(classes: 'br-label__index', [.text('12 / 12')]),
+                span(classes: 'br-label__index', [.text('11 / 11')]),
                 span(classes: 'br-label__rule', attributes: {'aria-hidden': 'true'}, []),
                 .text('Контакт'),
               ]),

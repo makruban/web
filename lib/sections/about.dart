@@ -15,7 +15,7 @@ class AboutSection extends StatelessComponent {
           ]),
           div(styles: Styles(raw: {'display': 'flex', 'flex-direction': 'column', 'min-width': '0'}), [
             p(classes: 'br-label', [
-              span(classes: 'br-label__index', [.text('10 / 12')]),
+              span(classes: 'br-label__index', [.text('09 / 11')]),
               span(classes: 'br-label__rule', attributes: {'aria-hidden': 'true'}, []),
               .text('Про мене'),
             ]),

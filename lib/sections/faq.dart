@@ -12,7 +12,7 @@ class FaqSection extends StatelessComponent {
         div(classes: 'br-faqGrid', [
           div(classes: 'br-reveal', [
             p(classes: 'br-label', [
-              span(classes: 'br-label__index', [.text('11 / 12')]),
+              span(classes: 'br-label__index', [.text('10 / 11')]),
               span(classes: 'br-label__rule', attributes: {'aria-hidden': 'true'}, []),
               .text('Питання'),
             ]),

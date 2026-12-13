@@ -6,7 +6,6 @@
 
 import 'package:jaspr/client.dart';
 
-import 'package:byruban/components/calculator.dart' deferred as _calculator;
 import 'package:byruban/components/chat_demo.dart' deferred as _chat_demo;
 import 'package:byruban/components/contact_form.dart' deferred as _contact_form;
 import 'package:byruban/components/day_demo.dart' deferred as _day_demo;
@@ -35,10 +34,6 @@ import 'package:byruban/components/theme_toggle.dart' deferred as _theme_toggle;
 /// ```
 ClientOptions get defaultClientOptions => ClientOptions(
   clients: {
-    'calculator': ClientLoader(
-      (p) => _calculator.Calculator(),
-      loader: _calculator.loadLibrary,
-    ),
     'chat_demo': ClientLoader(
       (p) => _chat_demo.ChatDemo(),
       loader: _chat_demo.loadLibrary,
