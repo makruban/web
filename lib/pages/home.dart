@@ -48,7 +48,7 @@ class Home extends StatelessComponent {
       // Ховається на першому екрані й у блоці «Розмова» (див. NavWatcher).
       div(classes: 'br-mobilecta', [
         a(href: contactHref, classes: 'br-btn br-btn--primary br-mobilecta__main', [
-          .text('Записатися на розмову '),
+          .text('Напишіть мені '),
           span(classes: 'br-btn__arrow', attributes: {'aria-hidden': 'true'}, [.text('→')]),
         ]),
         a(

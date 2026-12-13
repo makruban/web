@@ -21,7 +21,7 @@ class SiteFooter extends StatelessComponent {
               .text('AI, який бере рутину вашого бізнесу на себе.'),
             ]),
             a(href: contactHref, classes: 'br-btn br-btn--primary br-foot__cta', [
-              .text('Записатися на розмову '),
+              .text('Напишіть мені '),
               span(classes: 'br-btn__arrow', attributes: {'aria-hidden': 'true'}, [.text('→')]),
             ]),
           ]),

@@ -146,7 +146,7 @@ class _MobileMenuState extends State<MobileMenu> {
                 classes: 'br-btn br-btn--primary br-menu__cta',
                 events: {'click': (_) => _close(returnFocus: false)},
                 [
-                  .text('Записатися на розмову '),
+                  .text('Напишіть мені '),
                   span(classes: 'br-btn__arrow', attributes: {'aria-hidden': 'true'}, [.text('→')]),
                 ],
               ),
