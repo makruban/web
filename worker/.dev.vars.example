@@ -1,0 +1,4 @@
+# Для локального запуску (npm run dev): скопіюйте цей файл у .dev.vars і впишіть значення.
+# .dev.vars не потрапляє в репозиторій.
+TELEGRAM_BOT_TOKEN=[токен від @BotFather]
+TELEGRAM_CHAT_ID=[ваш chat_id]
