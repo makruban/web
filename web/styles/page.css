@@ -100,6 +100,14 @@ body { margin: 0; }
 .br-aboutGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: var(--space-12); align-items: start; }
 .br-contactGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: var(--space-6); align-items: stretch; }
 .br-formbox { display: flex; flex-direction: column; padding: var(--space-8); background: var(--surface); border: var(--stroke-hairline) solid var(--line); border-radius: var(--radius-lg); }
+.br-field__hint { font-weight: 400; color: var(--ink-muted); }
+.br-formError { margin: 0; padding: var(--space-3) var(--space-4); border-left: 3px solid var(--accent); border-radius: var(--radius-sm); background: var(--accent-soft); color: var(--ink); font-size: 15px; line-height: 1.5; }
+.br-formNote { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink-muted); }
+.br-formNote a { color: var(--link); }
+.br-formbox .br-btn[aria-disabled="true"] { cursor: progress; }
+#f-done:focus { outline: none; }
+/* Поле-пастка для ботів: поза екраном, не display: none, бо такі поля боти пропускають. */
+.br-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .br-mobilecta { display: none; position: fixed; left: var(--space-4); right: var(--space-4); bottom: var(--space-4); z-index: 40; box-shadow: var(--shadow-float); }
 .br-reveal { opacity: 1; }
 @supports (animation-timeline: view()) {

@@ -1,0 +1,15 @@
+{
+  "name": "byruban-form",
+  "private": true,
+  "description": "Посередник: заявки з форми byruban.com → Telegram",
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "logs": "wrangler tail",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  }
+}
