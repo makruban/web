@@ -98,7 +98,8 @@ body { margin: 0; }
 .br-principles strong { font-family: var(--font-mono); font-size: 17px; line-height: 28px; font-weight: 500; color: var(--ink); }
 .br-principles li span:not(.br-principles__n) { font-size: 15px; line-height: 1.5; color: var(--ink-muted); }
 .br-aboutGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: var(--space-12); align-items: start; }
-.br-contactGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: var(--space-6); align-items: stretch; }
+.br-contact { max-width: 640px; margin: 0 auto; }
+.br-contact .br-head { margin-bottom: var(--space-8); }
 .br-formbox { display: flex; flex-direction: column; padding: var(--space-8); background: var(--surface); border: var(--stroke-hairline) solid var(--line); border-radius: var(--radius-lg); }
 .br-field__hint { font-weight: 400; color: var(--ink-muted); }
 .br-formError { margin: 0; padding: var(--space-3) var(--space-4); border-left: 3px solid var(--accent); border-radius: var(--radius-sm); background: var(--accent-soft); color: var(--ink); font-size: 15px; line-height: 1.5; }
