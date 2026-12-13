@@ -12,7 +12,7 @@ class FaqSection extends StatelessComponent {
         div(classes: 'br-faqGrid', [
           div(classes: 'br-reveal', [
             p(classes: 'br-label', [
-              span(classes: 'br-label__index', [.text('11 / 12')]),
+              span(classes: 'br-label__index', [.text('10 / 11')]),
               span(classes: 'br-label__rule', attributes: {'aria-hidden': 'true'}, []),
               .text('Питання'),
             ]),
@@ -33,7 +33,7 @@ class FaqSection extends StatelessComponent {
               summary(classes: 'br-faq__q', [.text('Це дорого?')]),
               p(classes: 'br-faq__a', [
                 .text(
-                  'Ціну фіксуємо до старту. Почати можна з одного процесу, який забирає найбільше часу, і побачити результат до наступного кроку.',
+                  'Про ціну домовляємося до початку роботи. Почати можна з одного процесу, який забирає найбільше часу, і побачити результат до наступного кроку.',
                 ),
               ]),
             ]),

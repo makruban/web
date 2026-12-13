@@ -11,7 +11,7 @@ class WhoSection extends StatelessComponent {
       div(classes: 'br-wrap', [
         div(classes: 'br-head br-reveal', [
           p(classes: 'br-label', [
-            span(classes: 'br-label__index', [.text('05 / 12')]),
+            span(classes: 'br-label__index', [.text('05 / 11')]),
             span(classes: 'br-label__rule', attributes: {'aria-hidden': 'true'}, []),
             .text('Хто я простими словами'),
           ]),

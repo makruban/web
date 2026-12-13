@@ -12,7 +12,7 @@ class HeroSection extends StatelessComponent {
         div(classes: 'br-heroGrid', [
           div(styles: Styles(raw: {'display': 'flex', 'flex-direction': 'column', 'min-width': '0'}), [
             p(classes: 'br-label', [
-              span(classes: 'br-label__index', [.text('01 / 12')]),
+              span(classes: 'br-label__index', [.text('01 / 11')]),
               span(classes: 'br-label__rule', attributes: {'aria-hidden': 'true'}, []),
               .text('AI для бізнесу · [Місто]'),
             ]),
@@ -22,7 +22,7 @@ class HeroSection extends StatelessComponent {
             ]),
             p(classes: 'br-lead', [
               .text(
-                'Я приходжу у ваш бізнес, розбираюся, як у вас усе працює, налаштовую AI під ваші процеси і лишаюся поруч, поки він не почне економити гроші.',
+                'Працюю поруч із вашою командою: розбираюся, як у вас усе працює, налаштовую AI під ваші процеси і лишаюся з вами, поки він не почне економити гроші.',
               ),
             ]),
             p(
@@ -40,7 +40,7 @@ class HeroSection extends StatelessComponent {
               a(href: '#examples', classes: 'br-btn', [.text('Подивитися приклади')]),
             ]),
             ul(classes: 'br-facts', [
-              li(classes: 'br-fact', [.text('Фіксована ціна до старту')]),
+              li(classes: 'br-fact', [.text('Ціна до початку роботи')]),
               li(classes: 'br-fact', [.text('Працює з тим, що у вас уже є')]),
               li(classes: 'br-fact', [.text('Одна людина від розмови до результату')]),
               li(classes: 'br-fact', [.text('Усі доступи й налаштування — ваші')]),

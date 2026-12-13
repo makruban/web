@@ -11,6 +11,7 @@ const stylesheets = [
   'styles/day.css',
   'styles/nav.css',
   'styles/sleep.css',
+  'styles/screens.css',
 ];
 
 /// Шрифти, які браузер завантажує заздалегідь (див. web/styles/fonts.css).
@@ -27,6 +28,7 @@ const themeStorageKey = 'byruban-theme';
 /// щоб світла тема не блимала темною при завантаженні.
 const themeBootScript =
     '''
+document.documentElement.classList.add('js');
 try {
   var t = localStorage.getItem('$themeStorageKey');
   if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);

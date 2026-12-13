@@ -7,34 +7,52 @@ import 'package:universal_web/web.dart' as web;
 
 import '../constants/motion.dart';
 
-/// Одна пара повідомлень у сценарії «Поки ви спали».
-class _Pair {
-  const _Pair(this.meta, this.question, this.answer);
-  final String meta;
-  final String question;
-  final String answer;
+/// Що сталося «за лаштунками» після відповіді помічника.
+class _Tag {
+  const _Tag(this.text, {this.handoff = false});
+  final String text;
+
+  /// true — справу передано людині (помаранчева плашка), false — зроблено самим помічником (зелена).
+  final bool handoff;
 }
 
-/// Сценарій — демо, не реальні дані.
+/// Одна пара «клієнт → помічник».
+class _Pair {
+  const _Pair(this.time, this.question, this.answer, [this.tags = const []]);
+  final String time;
+  final String question;
+  final String answer;
+  final List<_Tag> tags;
+}
+
+/// Сценарій — демо, не реальні дані. Бізнес навмисно не названо: так пише будь-який.
 const _pairs = [
-  _Pair('22:14 · Instagram', 'Ви завтра працюєте з восьмої?', 'Так, з 8:00 до 21:00. Чекаємо на вас!'),
-  _Pair('23:02 · Telegram', 'Можна замовити торт на суботу?', 'Так! Записав передзамовлення: «Наполеон», субота, 12:00.'),
-  _Pair('01:47 · Instagram', 'У вас є безлактозне молоко?', 'Є безлактозне й вівсяне — для будь-якого напою.'),
-  _Pair('06:55 · Відгук у Google', '2 зірки: «Довго чекав на каву».', 'Передав власнику: потрібна ваша відповідь.'),
+  _Pair('22:14', 'Ви завтра працюєте з восьмої?', 'Так, з 8:00 до 20:00. Чекаємо!'),
+  _Pair('23:02', 'Можна замовити на суботу, на 12:00?', 'Так, записав: субота, 12:00. У п\'ятницю нагадаю.', [
+    _Tag('Замовлення записано в облік'),
+    _Tag('Нагадування на п\'ятницю заплановано'),
+  ]),
+  _Pair('01:47', 'А можна змінити адресу доставки?', 'Передав менеджеру. Зранку вам підтвердять нову адресу.', [
+    _Tag('Передано менеджеру на ранок', handoff: true),
+  ]),
 ];
 
-/// «Поки ви спали»: чат AI-помічника кавʼярні, який уночі відповідає клієнтам,
-/// а о 07:30 надсилає ранковий підсумок. Самостійний блок — можна ставити будь-де.
+/// Ритм сценарію, секунди: кожна пара — повідомлення клієнта, «друкує…», відповідь, плашки.
+const _start = 0.4;
+const _step = 2.6;
+
+/// «Поки ви спали»: нічна переписка AI-помічника з клієнтами в рамці телефона.
+/// Повідомлення з'являються по одному, під відповідями — плашки «що сталося».
 ///
-/// Уся анімація — у web/styles/sleep.css (лише transform і opacity, затримки CSS).
+/// Уся анімація — у web/styles/sleep.css (лише transform і opacity, затримки через --d).
 /// Тут тільки класи стану:
 /// - `is-armed` — початковий кадр (без JS і при зменшенні руху його немає, видно кінцевий кадр);
 /// - `is-play` — запуск, коли на екрані 40% блоку;
 /// - `is-off` — блок поза екраном, анімації на паузі.
 ///
-/// Тут немає `@client`, бо блок стоїть усередині клієнтського компонента ExamplesTabs,
-/// а вкладені `@client` Jaspr не дозволяє. Щоб поставити його в статичну частину сторінки,
-/// загорніть у власний маленький `@client`-компонент.
+/// Тут немає `@client`, щоб блок можна було вкласти в інший клієнтський компонент
+/// (вкладені `@client` Jaspr не дозволяє). У статичній частині сторінки його
+/// загортає SleepBlock (lib/components/sleep_block.dart).
 class SleepChat extends StatefulComponent {
   const SleepChat({this.id = 'sleep-chat', super.key});
 
@@ -81,7 +99,7 @@ class _SleepChatState extends State<SleepChat> {
     _observer!.observe(el);
   }
 
-  /// «Повторити»: знімаємо is-play і за кадр ставимо знову — CSS-анімації стартують спочатку.
+  /// «Програти ще раз»: знімаємо is-play і за кадр ставимо знову — CSS-анімації стартують спочатку.
   void replay(web.Event _) {
     _timer?.cancel();
     setState(() {
@@ -101,129 +119,102 @@ class _SleepChatState extends State<SleepChat> {
   }
 
   String get _classes => [
-    'br-sleep',
+    'sl',
     if (armed) 'is-armed',
     if (play) 'is-play',
     if (off) 'is-off',
   ].join(' ');
 
+  static Styles _d(double s) => Styles(raw: {'--d': '${s.toStringAsFixed(2)}s'});
+
   @override
   Component build(BuildContext context) {
-    return figure(id: component.id, classes: _classes, [
-      figcaption(classes: 'br-sleep__head', [
-        span(
-          classes: 'br-sleep__sky',
-          attributes: {'aria-hidden': 'true'},
-          [_moon(), _sun()],
-        ),
-        span(classes: 'br-sleep__who-is', [
-          span(classes: 'br-sleep__name', [.text('AI-помічник кавʼярні «[Назва]»')]),
-          span(classes: 'br-sleep__demo', [.text('демо-сценарій')]),
-        ]),
-        // Годинник малює CSS (лічильники); для екранних читачів він прихований.
-        span(classes: 'br-sleep__clock', attributes: {'aria-hidden': 'true'}, []),
-      ]),
-      p(classes: 'br-sr', [
-        .text('Поки ви спали, з 22:00 до 07:30, AI-помічник відповідав клієнтам. Ось переписка.'),
-      ]),
-      ol(classes: 'br-sleep__log', [
-        for (var k = 0; k < _pairs.length; k++) _pair(k, _pairs[k]),
-      ]),
-      div(classes: 'br-sleep__sum', [
-        p(classes: 'br-sleep__sumk', [.text('07:30 · Ранковий підсумок')]),
-        p(classes: 'br-sleep__sumt', [
-          .text('Поки ви спали: '),
-          span(classes: 'br-sleep__facts', [
-            span([.text('14 питань')]),
-            .text(' · '),
-            span([.text('3 передзамовлення')]),
-            .text(' · '),
-            span([.text('1 відгук чекає на вас')]),
+    final rows = <Component>[];
+    for (var k = 0; k < _pairs.length; k++) {
+      final pair = _pairs[k];
+      final b = _start + k * _step;
+      rows.add(
+        li(classes: 'sl-row sl-row--in sl-anim', styles: _d(b), [
+          p(classes: 'mk-bub mk-bub--out', [
+            span(classes: 'br-sr', [.text('Клієнт, ${pair.time}: ')]),
+            .text(pair.question),
+            span(classes: 'mk-time', attributes: {'aria-hidden': 'true'}, [.text(pair.time)]),
           ]),
         ]),
-        a(href: '#process', classes: 'br-sleep__go', [
-          .text('Як це працює '),
-          span(attributes: {'aria-hidden': 'true'}, [.text('→')]),
-        ]),
-      ]),
-      div(classes: 'br-sleep__foot', [
-        Component.element(
-          tag: 'button',
-          classes: 'br-sleep__replay',
-          attributes: {'type': 'button'},
-          events: {'click': replay},
-          children: [.text('Повторити')],
-        ),
-      ]),
-    ]);
-  }
-
-  Component _pair(int index, _Pair pair) {
-    return li(classes: 'br-sleep__pair', styles: Styles(raw: {'--i': '$index'}), [
-      div(classes: 'br-sleep__cl', [
-        span(classes: 'br-sleep__meta', [.text(pair.meta)]),
-        p(classes: 'br-sleep__msg br-sleep__msg--in', [
-          span(classes: 'br-sr', [.text('Клієнт: ')]),
-          .text(pair.question),
-        ]),
-      ]),
-      div(classes: 'br-sleep__slot', [
-        span(
-          classes: 'br-sleep__typing',
-          attributes: {'aria-hidden': 'true'},
-          [
-            for (var n = 0; n < 3; n++) i(styles: Styles(raw: {'--n': '$n'}), []),
-          ],
-        ),
-        div(classes: 'br-sleep__ai', [
-          p(classes: 'br-sleep__msg br-sleep__msg--ai', [
+      );
+      rows.add(
+        li(classes: 'sl-row sl-row--ai', [
+          span(
+            classes: 'mk-typing sl-typing',
+            styles: _d(b + .5),
+            attributes: {'aria-hidden': 'true'},
+            [
+              i([]),
+              i([]),
+              i([]),
+            ],
+          ),
+          p(classes: 'mk-bub mk-bub--ai sl-anim', styles: _d(b + 1.35), [
             span(classes: 'br-sr', [.text('AI-помічник: ')]),
             .text(pair.answer),
+            span(classes: 'mk-time', attributes: {'aria-hidden': 'true'}, [.text(pair.time)]),
           ]),
-          span(classes: 'br-sleep__by', attributes: {'aria-hidden': 'true'}, [.text('AI')]),
         ]),
+      );
+      for (var t = 0; t < pair.tags.length; t++) {
+        final tag = pair.tags[t];
+        rows.add(
+          li(classes: 'sl-tag${tag.handoff ? ' sl-tag--hand' : ''} sl-anim', styles: _d(b + 1.8 + t * .3), [
+            span(classes: 'sl-tag__ic', attributes: {'aria-hidden': 'true'}, [.text(tag.handoff ? '→' : '✓')]),
+            .text(tag.text),
+          ]),
+        );
+      }
+    }
+
+    return figure(id: component.id, classes: _classes, [
+      div(classes: 'sl-stage', [
+        div(classes: 'mk-phone sl-phone', [
+          div(classes: 'mk-phone__screen', [
+            div(classes: 'mk-status', [
+              span(classes: 'mk-status__time', [.text('01:48')]),
+              span(classes: 'mk-status__ic', attributes: {'aria-hidden': 'true'}, [i([]), i([]), i([])]),
+            ]),
+            div(classes: 'mk-chead', [
+              span(classes: 'mk-chead__ava', attributes: {'aria-hidden': 'true'}, [.text('AI')]),
+              div(classes: 'mk-chead__who', [
+                span(classes: 'mk-chead__name', [.text('Помічник вашого бізнесу')]),
+                span(classes: 'mk-chead__meta', [.text('онлайн, навіть уночі')]),
+              ]),
+            ]),
+            ol(
+              classes: 'sl-log',
+              attributes: {'aria-label': 'Переписка вночі'},
+              [
+                ...rows,
+              ],
+            ),
+            div(
+              classes: 'mk-input',
+              attributes: {'aria-hidden': 'true'},
+              [
+                span(classes: 'mk-input__ph', [.text('Повідомлення')]),
+                span(classes: 'mk-input__send', [.text('↑')]),
+              ],
+            ),
+          ]),
+        ]),
+      ]),
+      figcaption(classes: 'sl-foot', [
+        span(classes: 'sl-demo', [.text('Демо-сценарій')]),
+        Component.element(
+          tag: 'button',
+          classes: 'sl-replay',
+          attributes: {'type': 'button', 'data-track': 'sleep-replay'},
+          events: {'click': replay},
+          children: [.text('Програти ще раз')],
+        ),
       ]),
     ]);
   }
-
-  Component _moon() => Component.element(
-    tag: 'svg',
-    classes: 'br-sleep__moon',
-    attributes: {
-      'width': '20',
-      'height': '20',
-      'viewBox': '0 0 24 24',
-      'fill': 'none',
-      'stroke': 'currentColor',
-      'stroke-width': '1.7',
-      'stroke-linecap': 'round',
-      'stroke-linejoin': 'round',
-    },
-    children: [
-      Component.element(tag: 'path', attributes: {'d': 'M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z'}),
-    ],
-  );
-
-  Component _sun() => Component.element(
-    tag: 'svg',
-    classes: 'br-sleep__sun',
-    attributes: {
-      'width': '20',
-      'height': '20',
-      'viewBox': '0 0 24 24',
-      'fill': 'none',
-      'stroke': 'currentColor',
-      'stroke-width': '1.7',
-      'stroke-linecap': 'round',
-    },
-    children: [
-      Component.element(tag: 'circle', attributes: {'cx': '12', 'cy': '12', 'r': '4.5'}),
-      Component.element(
-        tag: 'path',
-        attributes: {
-          'd': 'M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4',
-        },
-      ),
-    ],
-  );
 }

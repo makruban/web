@@ -1,79 +1,53 @@
-/* «Поки ви спали» (br-sleep): анімований чат AI-помічника. Самостійний блок.
-   Без JS або при зменшенні руху показується кінцевий кадр: увесь діалог, підсумок і 07:30.
-   JS додає .is-armed (початковий кадр), .is-play (запуск) і .is-off (блок поза екраном — пауза). */
-@property --br-hh { syntax: "<integer>"; inherits: false; initial-value: 7; }
-@property --br-mm { syntax: "<integer>"; inherits: false; initial-value: 30; }
-.br-sleep, .br-sleep *, .br-sleep *::before, .br-sleep *::after { box-sizing: border-box; }
-.br-sleep { --sleep-night: var(--bg); --sleep-day: var(--surface-2); display: flex; flex-direction: column; width: 100%; max-width: 440px; min-width: 0; margin: 0; border: var(--stroke-hairline) solid var(--line); border-radius: var(--radius-lg); background: var(--surface); color: var(--ink); overflow: hidden; }
-[data-theme="light"] .br-sleep { --sleep-night: var(--surface-2); --sleep-day: var(--surface); }
-.br-sleep__head { position: relative; display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); background: var(--sleep-night); border-bottom: var(--stroke-hairline) solid var(--line); }
-.br-sleep__head::before { content: ""; position: absolute; inset: 0; background: var(--sleep-day); }
-.br-sleep__head > * { position: relative; }
-.br-sleep__sky { display: grid; width: 36px; height: 36px; place-items: center; border-radius: var(--radius-full); background: var(--surface); color: var(--accent-ink); }
-.br-sleep__sky svg { grid-area: 1 / 1; display: block; }
-.br-sleep__moon { opacity: 0; }
-.br-sleep__who-is { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.br-sleep__name { margin: 0; font-size: 15px; line-height: 1.3; font-weight: 600; overflow-wrap: anywhere; }
-.br-sleep__demo { font-family: var(--font-mono); font-size: 11px; line-height: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-muted); }
-.br-sleep__clock { --br-hh: 7; --br-mm: 30; min-width: 5ch; font-family: var(--font-mono); font-size: 17px; line-height: 1; font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; color: var(--ink); counter-reset: hh var(--br-hh) mm var(--br-mm); }
-.br-sleep__clock::before { content: counter(hh, decimal-leading-zero) ":" counter(mm, decimal-leading-zero); }
-.br-sleep__log { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: var(--space-4); list-style: none; }
-.br-sleep__pair { display: flex; flex-direction: column; gap: var(--space-1); }
-.br-sleep__cl { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); }
-.br-sleep__meta { font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--ink-muted); }
-.br-sleep__msg { max-width: 85%; margin: 0; padding: 8px 12px; border-radius: var(--radius-md); font-size: 15px; line-height: 1.45; color: var(--ink); overflow-wrap: anywhere; }
-.br-sleep__msg--in { background: var(--surface-2); border-top-left-radius: var(--radius-sm); }
-.br-sleep__slot { position: relative; display: flex; justify-content: flex-end; }
-.br-sleep__ai { display: flex; flex: 1; align-items: flex-end; justify-content: flex-end; gap: 6px; min-width: 0; }
-.br-sleep__msg--ai { background: var(--accent-soft); border-top-right-radius: var(--radius-sm); }
-.br-sleep__by { flex: none; order: -1; padding: 2px 6px; border: var(--stroke-hairline) solid var(--line-strong); border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 11px; line-height: 14px; color: var(--accent-ink); }
-.br-sleep__typing { position: absolute; top: 0; right: 0; display: flex; gap: 4px; padding: 14px 12px; border-radius: var(--radius-md); border-top-right-radius: var(--radius-sm); background: var(--accent-soft); opacity: 0; }
-.br-sleep__typing i { width: 6px; height: 6px; border-radius: var(--radius-full); background: var(--ink-muted); }
-.br-sleep__sum { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); margin: 0 var(--space-4); padding: var(--space-4); border: var(--stroke-hairline) solid var(--accent); border-radius: var(--radius-md); background: var(--accent-soft); }
-.br-sleep__sumk { margin: 0; font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--ink-muted); }
-.br-sleep__sumt { margin: 0; font-size: 17px; line-height: 1.4; font-weight: 600; }
-.br-sleep__facts { display: block; font-weight: 500; }
-.br-sleep__facts span { white-space: nowrap; }
-.br-sleep__go { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; margin-top: var(--space-1); padding: 0 var(--space-4); border: var(--stroke-hairline) solid var(--line-strong); border-radius: var(--radius-md); background: var(--surface); color: var(--ink); font-size: 15px; font-weight: 600; text-decoration: none; }
-.br-sleep__go:hover { border-color: var(--ink); }
-.br-sleep__go:focus-visible, .br-sleep__replay:focus-visible { outline: none; box-shadow: var(--focus-ring); }
-.br-sleep a.br-sleep__go { color: var(--ink); }
-.br-sleep__foot { display: flex; justify-content: flex-end; padding: var(--space-3) var(--space-4) var(--space-4); }
-.br-sleep__replay { min-width: 44px; min-height: 44px; padding: 0 var(--space-4); border: var(--stroke-hairline) solid var(--line-strong); border-radius: var(--radius-md); background: transparent; color: var(--ink-muted); font-family: var(--font-mono); font-size: 13px; cursor: pointer; }
-.br-sleep__replay:hover { color: var(--ink); border-color: var(--ink); }
+/* «Поки ви спали» (sl-*): ліворуч заголовок і 4 плитки, праворуч телефон з нічною перепискою.
+   Рамку телефона, бульбашки й шапку чату бере з макетів галереї (mk-* у screens.css).
+   Без JS або при зменшенні руху видно кінцевий кадр: уся переписка й плашки.
+   JS додає .is-armed (початковий кадр), .is-play (запуск) і .is-off (блок поза екраном — пауза).
+   Анімації — лише transform і opacity, затримка кожного рядка — у змінній --d. */
+
+.sl-grid { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: var(--space-12); }
+@media (min-width: 900px) { .sl-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: var(--space-16); } }
+.sl-copy { min-width: 0; }
+.sl-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); margin: var(--space-8) 0 0; padding: 0; list-style: none; }
+.sl-tile { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); border: var(--stroke-hairline) solid var(--line); border-radius: var(--radius-lg); background: var(--surface); font-size: 15px; line-height: 1.4; color: var(--ink); }
+.sl-tile__ic { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--accent-soft); color: var(--accent-ink); }
+
+.sl { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); min-width: 0; margin: 0; }
+.sl-stage { position: relative; display: flex; justify-content: center; width: 100%; }
+.sl-stage::before { content: ""; position: absolute; inset: 6% 4%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 30%, transparent), transparent); filter: blur(32px); pointer-events: none; }
+[data-theme="light"] .sl-stage::before { background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 16%, transparent), transparent); }
+.sl-stage > * { position: relative; }
+.mk-phone.sl-phone { width: 320px; max-width: 100%; height: 724px; }
+.sl-phone .mk-bub { max-width: 90%; }
+.sl-log { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 14px 14px 10px; overflow: hidden; list-style: none; }
+.sl-row { display: flex; flex-direction: column; }
+.sl-row--in { align-items: flex-end; }
+.sl-row--ai { position: relative; align-items: flex-start; }
+.sl-row .mk-bub { margin: 0; }
+.sl-tag { align-self: center; display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: var(--radius-full); background: color-mix(in srgb, var(--live) 15%, transparent); color: var(--live); font-size: 12px; font-weight: 600; line-height: 1.3; }
+.sl-tag__ic { font-weight: 700; }
+.sl-tag--hand { background: var(--accent-soft); color: var(--accent-ink); }
+
+.sl-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-3) var(--space-4); }
+.sl-demo { font: 500 12px/1.3 var(--font-mono); letter-spacing: .02em; color: var(--ink-muted); }
+.sl-replay { min-height: var(--size-touch); padding: 10px var(--space-4); border: var(--stroke-hairline) solid var(--line-strong); border-radius: var(--radius-md); background: transparent; color: var(--ink); font: 500 15px/1.2 var(--font-sans); cursor: pointer; transition: border-color .16s ease; }
+.sl-replay:hover { border-color: var(--accent-ink); }
+.sl-replay:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+@keyframes sl-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes sl-pop { 0% { opacity: 0; transform: scale(.85); } 70% { opacity: 1; transform: scale(1.04); } 100% { opacity: 1; transform: none; } }
+@keyframes sl-typing { 0% { opacity: 0; } 12%, 85% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes sl-dot { 0%, 100% { opacity: .45; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
 
 @media (prefers-reduced-motion: no-preference) {
-  .br-sleep.is-armed .br-sleep__head::before { opacity: 0; }
-  .br-sleep.is-armed .br-sleep__moon { opacity: 1; }
-  .br-sleep.is-armed .br-sleep__sun { opacity: 0; transform: rotate(-60deg) scale(.6); }
-  .br-sleep.is-armed .br-sleep__clock { --br-hh: 22; --br-mm: 0; }
-  .br-sleep.is-armed :is(.br-sleep__cl, .br-sleep__ai) { opacity: 0; transform: translateY(8px); }
-  .br-sleep.is-armed .br-sleep__sum { opacity: 0; transform: translateY(24px); }
-  .br-sleep.is-play .br-sleep__clock { animation: br-sleep-clock 7s linear both; }
-  .br-sleep.is-play .br-sleep__cl { animation: br-sleep-in .3s ease-out calc(.2s + var(--i) * 1.7s) both; }
-  .br-sleep.is-play .br-sleep__typing { animation: br-sleep-typing .6s linear calc(.5s + var(--i) * 1.7s) both; }
-  .br-sleep.is-play .br-sleep__typing i { animation: br-sleep-dot .2s ease-in-out calc(.55s + var(--i) * 1.7s + var(--n) * .08s) 2 alternate both; }
-  .br-sleep.is-play .br-sleep__ai { animation: br-sleep-in .3s ease-out calc(1.1s + var(--i) * 1.7s) both; }
-  .br-sleep.is-play .br-sleep__head::before { animation: br-sleep-fade .6s ease-out 6.8s both; }
-  .br-sleep.is-play .br-sleep__moon { animation: br-sleep-set .4s ease-in 6.8s both; }
-  .br-sleep.is-play .br-sleep__sun { animation: br-sleep-rise .5s ease-out 6.95s both; }
-  .br-sleep.is-play .br-sleep__sum { animation: br-sleep-up .5s cubic-bezier(.2, .7, .2, 1) 7s both; }
-  .br-sleep.is-off, .br-sleep.is-off *, .br-sleep.is-off *::before { animation-play-state: paused !important; }
+  .sl.is-armed .sl-anim { opacity: 0; }
+  .sl.is-armed.is-play .sl-anim { animation: sl-in .4s cubic-bezier(.2, .7, .2, 1) var(--d, 0s) both; }
+  .sl.is-armed.is-play .sl-tag.sl-anim { animation-name: sl-pop; }
+  .sl.is-armed.is-play .sl-typing { animation: sl-typing .95s ease var(--d, 0s) both; }
+  .sl.is-armed.is-play .sl-typing i { animation: sl-dot .5s ease-in-out var(--d, 0s) 2; }
+  .sl.is-armed.is-play .sl-typing i:nth-child(2) { animation-delay: calc(var(--d, 0s) + .12s); }
+  .sl.is-armed.is-play .sl-typing i:nth-child(3) { animation-delay: calc(var(--d, 0s) + .24s); }
+  .sl.is-off .sl-anim, .sl.is-off .sl-typing, .sl.is-off .sl-typing i { animation-play-state: paused; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .br-sleep__replay { display: none; }
+  .sl-replay { display: none; }
 }
-@keyframes br-sleep-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-@keyframes br-sleep-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
-@keyframes br-sleep-fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes br-sleep-set { from { opacity: 1; transform: none; } to { opacity: 0; transform: rotate(60deg) scale(.6); } }
-@keyframes br-sleep-rise { from { opacity: 0; transform: rotate(-60deg) scale(.6); } to { opacity: 1; transform: none; } }
-@keyframes br-sleep-typing { 0% { opacity: 0; transform: translateY(4px); } 20%, 80% { opacity: 1; transform: none; } 100% { opacity: 0; } }
-@keyframes br-sleep-dot { from { transform: none; } to { transform: translateY(-3px); } }
-@keyframes br-sleep-clock{0%{--br-hh:22;--br-mm:0}2.857%{--br-hh:22;--br-mm:14}26.117%{--br-hh:22;--br-mm:59}26.131%{--br-hh:23;--br-mm:0}27.143%{--br-hh:23;--br-mm:2}35.665%{--br-hh:23;--br-mm:59}35.68%{--br-hh:0;--br-mm:0}44.497%{--br-hh:0;--br-mm:59}44.511%{--br-hh:1;--br-mm:0}51.429%{--br-hh:1;--br-mm:47}52.439%{--br-hh:1;--br-mm:59}52.454%{--br-hh:2;--br-mm:0}57.17%{--br-hh:2;--br-mm:59}57.185%{--br-hh:3;--br-mm:0}61.901%{--br-hh:3;--br-mm:59}61.916%{--br-hh:4;--br-mm:0}66.632%{--br-hh:4;--br-mm:59}66.647%{--br-hh:5;--br-mm:0}71.363%{--br-hh:5;--br-mm:59}71.378%{--br-hh:6;--br-mm:0}75.714%{--br-hh:6;--br-mm:55}79.169%{--br-hh:6;--br-mm:59}79.184%{--br-hh:7;--br-mm:0}100%{--br-hh:7;--br-mm:30}}
-
-/* Вкладка «Кавʼярня»: на телефоні одна колонка, від 768 px — історія ліворуч і чат праворуч (до 440 px). */
-.br-recog__panel--sleep { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
-@media (max-width: 767px) { .br-recog__panel--sleep { padding: var(--space-6) var(--space-3); } }
-@media (min-width: 768px) { .br-recog__panel--sleep { grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); gap: var(--space-6); } }
-@media (min-width: 1024px) { .br-recog__panel--sleep { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: var(--space-12); } }

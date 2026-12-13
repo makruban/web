@@ -8,7 +8,7 @@ import 'package:universal_web/web.dart' as web;
 import '../constants/contacts.dart';
 import '../constants/nav.dart';
 
-/// Форма запису на розмову.
+/// Форма «Напишіть мені».
 /// Надсилає заявку посереднику (папка worker/), а той пересилає її в Telegram.
 /// Адреса посередника — [leadEndpoint] у lib/constants/contacts.dart.
 @client
@@ -211,7 +211,7 @@ class _ContactFormState extends State<ContactForm> {
               children: [
                 if (sending) .text('Надсилаю…'),
                 if (!sending) ...[
-                  .text('Записатися на розмову '),
+                  .text('Надіслати '),
                   span(classes: 'br-btn__arrow', attributes: {'aria-hidden': 'true'}, [.text('→')]),
                 ],
               ],

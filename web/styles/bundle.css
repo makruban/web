@@ -134,14 +134,6 @@ body { margin: 0; font-family: var(--font-sans); color: var(--ink); background: 
 .br-compare__fde th, .br-compare__fde td { background: var(--accent-soft); color: var(--ink); }
 .br-compare__fde th { color: var(--accent-ink); }
 
-/* ---------- Range: повзунок калькулятора ---------- */
-.br-range { display: flex; flex-direction: column; gap: var(--space-2); }
-.br-range__top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
-.br-range__label { font-size: 15px; line-height: 1.4; color: var(--ink); }
-.br-range__value { font-family: var(--font-mono); font-size: 18px; font-weight: 500; color: var(--accent-ink); white-space: nowrap; }
-.br-range__input { width: 100%; height: var(--size-touch); margin: 0; accent-color: var(--accent); cursor: pointer; background: transparent; }
-.br-range__input:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--radius-sm); }
-
 /* ---------- Field: поле форми ---------- */
 .br-field { display: flex; flex-direction: column; gap: var(--space-2); }
 .br-field__label { font-size: 14px; line-height: 1.4; font-weight: 600; color: var(--ink); }
